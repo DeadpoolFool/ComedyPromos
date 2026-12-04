@@ -262,11 +262,12 @@ SLIDES.append(page(ORANGE, BLACK, f"""
 SLIDES.append(page(PINK, BLACK, f"""
 {svg(600, 120, 420, 420, HEART.format(c=BLACK), -8, "0 0 100 100")}
 {svg(820, 470, 200, 200, HEART.format(c=LIME), 12, "0 0 100 100")}
+{svg(800, 720, 170, 170, HEART.format(c=WHITE), -18, "0 0 100 100")}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Your stage status</div>
-<div class="z big" style="left:56px;top:560px;font-size:150px;">Long-<br>Distance<br>Relation&shy;ship</div>
-<div class="z h" style="left:64px;top:1020px;width:950px;font-size:42px;line-height:1.25;">
-New York 56. Switzerland 43. Malta 2.<br>You made it work across 3 countries.</div>
-""", 0, src="Shows by country, 2026 shows log.", logo="black"))
+<div class="z big" style="left:56px;top:470px;font-size:190px;">Love<br>Triangle</div>
+<div class="z h" style="left:64px;top:860px;width:950px;font-size:42px;line-height:1.3;">
+Flanagan's <b>17</b><br>The Buddha Room <b>15</b><br>Comedy Club 13 <b>15</b><br>Three rooms, two shows apart.<br>You couldn't choose.</div>
+""", 0, src="Your top three rooms by 2026 shows.", logo="black"))
 
 # Comedy Twin (spin on "Audio Twin")
 SLIDES.append(page(LILAC, BLACK, f"""

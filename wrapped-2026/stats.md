@@ -24,7 +24,7 @@ No negative stats on the slides (Artem, 2026-12-03). Only 2026 numbers.
 | Slide | Claim | Source |
 |---|---|---|
 | 5 Comedy place | An Irish pub in Switzerland: Flanagan's, 17 shows | Workbook, most-played room |
-| 11 Stage status | Long-Distance Relationship: 56 US (all NYC rooms), 43 CH, 2 MT | Workbook by country |
+| 11 Stage status | Love Triangle: Flanagan's 17, Buddha Room 15, Comedy Club 13 15 | Workbook, top 3 rooms (mirrors Sound Status: top two within a few plays) |
 | 12 Comedy twin | Sam Morril | "Craft twin" in Artem's project instructions |
 | 13 Year as a book | "Both of the Bad Guys", titled after the #1 joke | Tape Rankings |
 | 14 Stage age | 1 (16 months since 2025-07-28) | Project instructions: doing stand-up since 07/28/2025 |
