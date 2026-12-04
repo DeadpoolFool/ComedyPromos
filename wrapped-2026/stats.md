@@ -29,5 +29,7 @@ No negative stats on the slides (Artem, 2026-12-03). Only 2026 numbers.
 | 13 Year as a book | "Both of the Bad Guys", titled after the #1 joke | Tape Rankings |
 | 14 Stage age | 1 (16 months since 2025-07-28) | Project instructions: doing stand-up since 07/28/2025 |
 
-## Look (2026-12-04)
-Restyled to the 2026 recap look as described secondhand (findfont.co): blended ice blue, periwinkle and coral backgrounds, heavy narrow slanted caps (Fira Sans Extra Condensed Black Italic as a free lookalike), globe and topographic-contour motifs. Nothing sampled from official artwork. No logos or wordmarks.
+## Look (2026-12-04, v2)
+Matched to Spotify's own 2026 press assets (newsroom media kit: summary share cards + feature GIFs at storage.googleapis.com/pr-newsroom-wp/2026wrapped/listener_experience/). Sampled: background #1F1F1F with grain; one accent per card, coral #F7948B, periwinkle #A1A2F7, lime #CDED74; blurred concentric ripple glows (Listening Age), liquid iridescent swirls (share cards), glossy hearts (Sound Status), iridescent globe (Audio Twin). Type: wide heavy grotesk; Archivo at 125% width is the free stand-in. Copy borrowed: "Don't freak out, but you have a twin", "New year, new listening age?". No logos or wordmarks; the corner circle holds Artem's silhouette, and the summary card's URL line is @artemisfunny.
+
+| 16 Summary share | Top Rooms 1-5, Top Jokes (most-played 1-4), Shows 101, Top Genre Political | same sources as slides 2, 4, 7, 8 |

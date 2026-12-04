@@ -1,9 +1,14 @@
-"""2026 Comedy Wrapped: 15-slide IG carousel (1080x1350) for @artemisfunny.
+"""2026 Comedy Wrapped: 16-slide IG carousel (1080x1350) for @artemisfunny.
+
+Parody of this year's recap look, matched to the official 2026 press assets
+(newsroom media kit share cards + feature GIFs): #1F1F1F grainy black, one
+accent per card (coral, periwinkle or lime), glowing blurred ripple fields,
+liquid iridescent swirls, wide heavy type. No logos or wordmarks of any brand.
 
 Every number comes from stats.md (Workbook Shows tab, Notion Jokes DB,
-Tape Rankings CSV 2026-10-07). Photos are resized only, never graded.
+Tape Rankings CSV 2026-10-07). Photos are resized/cropped only, never graded.
 
-Run: python3 build.py (needs Node + playwright; render.js screenshots)  ->  out/wrapped_01.png ... wrapped_10.png
+Run: NODE_PATH=$(npm root -g) python3 build.py  ->  out/wrapped_01.png ... wrapped_16.png
 """
 from pathlib import Path
 from PIL import Image
@@ -14,335 +19,293 @@ OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 PHOTOS = Path("/mnt/project-files/photos/lbc-prelim-2026-10-17/picks")
 
-# 2026 recap look (secondhand description: ice blue, periwinkle and coral blends,
-# heavy narrow slanted caps, globe + topographic contours). No logos or wordmarks.
-# Old names kept so slide code reads the same: GREEN = ice, PINK = coral, etc.
-GREEN, BLACK, PINK, LILAC, LIME, ORANGE, BLUE, WHITE = (
-    "#BDEFF6", "#141A3F", "#FF7F6E", "#A3ACFF", "#E4FAFC", "#FFB39C", "#5A62E6", "#FFFFFF")
-
-# Each flat background becomes a soft blend, like the 2026 artwork.
-GRAD = {
-    GREEN: f"linear-gradient(160deg, #E4FAFC 0%, {GREEN} 38%, {LILAC} 100%)",
-    PINK: f"linear-gradient(165deg, #FFD0C4 0%, {PINK} 45%, #B9A2F0 100%)",
-    LILAC: f"linear-gradient(150deg, #D9F5FA 0%, {LILAC} 55%, #FF9E8C 100%)",
-    LIME: f"linear-gradient(170deg, #F4FDFE 0%, {GREEN} 55%, #FFC4B4 100%)",
-    ORANGE: f"linear-gradient(155deg, #FFE1D6 0%, {ORANGE} 40%, {LILAC} 100%)",
-    BLUE: f"linear-gradient(160deg, #7C85FF 0%, {BLUE} 50%, #2A2F8F 100%)",
-    BLACK: f"radial-gradient(120% 80% at 85% 10%, #3A3F9E 0%, {BLACK} 55%), {BLACK}",
-}
+# Sampled from the official 2026 summary share cards.
+INK = "#1F1F1F"
+CORAL, PERI, LIME = "#F7948B", "#A1A2F7", "#CDED74"
+# Supporting glow colours seen in the ripple / swirl fields.
+VIOLET, TEAL, ORANGE, MAGENTA = "#5B3DF5", "#58D6C9", "#FF8A3D", "#E85AD8"
 
 
 def prep():
-    """Resize only (no crop, no color change) so the page stays light."""
+    """Resize only (no colour change)."""
     Image.open(PHOTOS / "95.jpg").convert("RGB").resize((720, 1280), Image.LANCZOS).save(HERE / "p95.jpg", quality=93)
     Image.open(PHOTOS / "93.jpg").convert("RGB").resize((1080, 607), Image.LANCZOS).save(HERE / "p93.jpg", quality=93)
-    logo = Image.open(HERE.parent / "brand" / "logo_silhouette.png").convert("RGBA")
-    for name, rgb in (("logo_white.png", (0xFF, 0xFF, 0xFF)), ("logo_black.png", (0x12, 0x12, 0x12))):
+    if not (HERE / "logo_white.png").exists():
+        logo = Image.open(HERE.parent / "brand" / "logo_silhouette.png").convert("RGBA")
         px = logo.load()
         out = Image.new("RGBA", logo.size)
         po = out.load()
         for y in range(logo.size[1]):
             for x in range(logo.size[0]):
                 r, g, b, a = px[x, y]
-                # silhouette = dark pixels; keep the mic as a hole
-                po[x, y] = (*rgb, 255) if (a > 0 and r < 128) else (0, 0, 0, 0)
-        out.save(HERE / name)
+                po[x, y] = (255, 255, 255, 255) if (a > 0 and r < 128) else (0, 0, 0, 0)
+        out.save(HERE / "logo_white.png")
 
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@1,800;1,900&family=Fira+Sans+Condensed:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
 * { margin:0; padding:0; box-sizing:border-box; }
-body { width:1080px; height:1350px; overflow:hidden; position:relative; font-family:'Fira Sans Condensed'; font-weight:600; }
-.big { font-family:'Fira Sans Extra Condensed'; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:-0.01em; line-height:.84; }
-.h { font-weight:700; letter-spacing:-0.005em; }
-.logo { position:absolute; top:52px; right:60px; width:92px; z-index:9; }
-.kicker { position:absolute; top:66px; left:64px; font-size:30px; font-family:'Fira Sans Extra Condensed'; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:.02em; z-index:9; }
-.foot { position:absolute; bottom:46px; left:64px; right:64px; display:flex; justify-content:space-between;
-        font-size:24px; font-weight:800; z-index:9; }
-.src { position:absolute; bottom:92px; left:64px; right:64px; font-size:19px; font-weight:500;
-       line-height:1.35; z-index:9; opacity:.8; }
-.g { position:absolute; z-index:0; }
-.z { position:absolute; z-index:2; }
-.pill { border-radius:999px; }
-"""
+body { width:1080px; height:1350px; overflow:hidden; position:relative; background:%(INK)s;
+       font-family:'Archivo'; font-stretch:112%%; font-weight:600; }
+.big { font-stretch:125%%; font-weight:800; letter-spacing:-0.035em; line-height:.92; }
+.lab { font-stretch:112%%; font-weight:500; font-size:30px; }
+.val { font-stretch:118%%; font-weight:800; letter-spacing:-0.02em; }
+.c { position:absolute; left:70px; right:70px; text-align:center; z-index:5; text-shadow:0 0 28px #1F1F1F; }
+.l { position:absolute; z-index:5; }
+.field { position:absolute; z-index:1; }
+.grain { position:absolute; inset:0; z-index:8; pointer-events:none; opacity:.22; mix-blend-mode:overlay; }
+.top { position:absolute; top:56px; left:64px; right:64px; display:flex; justify-content:space-between;
+       align-items:center; z-index:9; font-size:24px; font-weight:700; font-stretch:115%%; }
+.mark { width:84px; height:84px; border-radius:50%%; display:flex; align-items:center; justify-content:center; }
+.mark img { width:54px; height:54px; object-fit:contain; }
+.top span:first-child { background:#1F1F1Fcc; color:#fff; padding:12px 24px; border-radius:999px; }
+.foot { text-shadow:0 0 14px #1F1F1F; position:absolute; bottom:44px; left:64px; right:64px; display:flex; justify-content:space-between;
+        font-size:24px; font-weight:700; z-index:9; opacity:.85; }
+.src { position:absolute; bottom:88px; left:64px; right:64px; font-size:18px; font-weight:500;
+       line-height:1.35; z-index:9; opacity:.6; color:#fff; text-align:center; }
+""" % dict(INK=INK)
+
+GRAIN = """<svg class="grain" width="1080" height="1350"><filter id="n"><feTurbulence type="fractalNoise"
+baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="100%" height="100%" filter="url(#n)"/></svg>"""
 
 
-def page(bg, fg, body, n, src="", logo="white"):
+def page(acc, body, src=""):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
-body {{ background:{GRAD.get(bg, bg)}; color:{fg}; }}</style></head><body>
-<img class="logo" src="logo_{logo}.png">
-<div class="kicker">2026 Comedy Wrapped</div>
+body {{ color:{acc}; }}</style></head><body>
 {body}
+<div class="top"><span>2026 Comedy Wrapped</span><span class="mark" style="background:{acc}"><img src="logo_ink.png"></span></div>
 {f'<div class="src">{src}</div>' if src else ''}
 <div class="foot"><span>@artemisfunny</span><span>__N__/__T__</span></div>
+{GRAIN}
 </body></html>"""
 
 
-# ---- graphics (inline SVG) ----
-def svg(x, y, w, h, inner, rot=0, vb=None):
-    vb = vb or f"0 0 {w} {h}"
-    return (f'<svg class="g" style="left:{x}px;top:{y}px;transform:rotate({rot}deg)" width="{w}" height="{h}" '
-            f'viewBox="{vb}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>')
+# ---- fields (all CSS/SVG, blurred like the real glow art) ----
+def ripple(c1, c2, cy="115%", top=0, h=1350, blur=26, fade="to top"):
+    """Concentric glowing bands, as on the Listening Age cards."""
+    return f"""<div class="field" style="left:-60px;right:-60px;top:{top}px;height:{h}px;
+background:repeating-radial-gradient(ellipse 70% 52% at 50% {cy}, {INK} 0, {VIOLET} 55px, {c1} 95px, {c2} 120px, {VIOLET} 150px, {INK} 205px);
+filter:blur({blur}px) saturate(1.2);-webkit-mask:linear-gradient({fade}, #000 35%, transparent 92%);"></div>"""
 
 
-def _wobble(c, r, seed, amp=0.11, pts=140):
-    """Closed contour around (c, c): radius wobbles like a map isoline."""
-    import math
-    out = []
-    for i in range(pts + 1):
-        a = 2 * math.pi * i / pts
-        k = 1 + amp * (math.sin(3 * a + seed) * .55 + math.sin(5 * a + seed * 1.7) * .3 + math.sin(2 * a - seed) * .25)
-        out.append(f"{c + r*k*math.cos(a):.1f},{c + r*k*math.sin(a):.1f}")
-    return "M" + " L".join(out) + "Z"
+def glow(x, y, size, color, blur=90, op=.85):
+    return (f'<div class="field" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;'
+            f'background:{color};filter:blur({blur}px);opacity:{op};"></div>')
 
 
-def blob(x, y, size, color, rot=0, n=9, sw=3):
-    """Topographic contour stack (replaces the old blob)."""
-    c = size / 2
-    inner = "".join(f'<path d="{_wobble(c, c*0.92*(1 - i/n), rot/20 + i*0.35)}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
-                    for i in range(n))
-    return svg(x, y, size, size, inner, rot)
+def swirl(top, h, seed=3, cols=(ORANGE, TEAL, VIOLET, LIME, MAGENTA, CORAL, PERI), scale=420, fade=True):
+    """Liquid iridescent swirl, as on the summary share cards."""
+    stops = "".join(f'<stop offset="{i/(len(cols)*2-1):.3f}" stop-color="{cols[i % len(cols)]}"/>'
+                    for i in range(len(cols) * 2))
+    mask = "-webkit-mask:linear-gradient(to bottom, #000 70%, transparent 100%);" if fade else ""
+    return f"""<svg class="field" style="left:0;top:{top}px;{mask}" width="1080" height="{h}" viewBox="0 0 1080 {h}">
+<defs><linearGradient id="sg{seed}" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect" gradientTransform="scale(.35)">{stops}</linearGradient>
+<filter id="sw{seed}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".0035" numOctaves="2" seed="{seed}"/>
+<feDisplacementMap in="SourceGraphic" scale="{scale}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect x="-200" y="-200" width="1480" height="{h+400}" fill="url(#sg{seed})" filter="url(#sw{seed})"/></svg>"""
 
 
-def rings(x, y, size, color, n=6, sw=18):
-    """Wireframe globe (replaces the old rings)."""
-    c = size / 2; r = c - sw
-    sw = max(3, sw / 3)
-    g = [f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="{color}" stroke-width="{sw*1.6}"/>']
-    for k in range(1, n):
-        rx = r * abs(__import__("math").cos(k * 3.14159 / (2 * n)))
-        g.append(f'<ellipse cx="{c}" cy="{c}" rx="{rx:.1f}" ry="{r}" fill="none" stroke="{color}" stroke-width="{sw}"/>')
-    for k in range(-n + 2, n - 1):
-        yy = c + r * k / (n - 1)
-        hw = (r*r - (yy - c)**2) ** .5
-        g.append(f'<ellipse cx="{c}" cy="{yy:.1f}" rx="{hw:.1f}" ry="{hw*0.12:.1f}" fill="none" stroke="{color}" stroke-width="{sw}"/>')
-    return svg(x, y, size, size, "".join(g), -18)
+def heart(x, y, size, rot=0, seed=1):
+    """Glossy iridescent heart (stand-in for the 3D chrome objects)."""
+    d = "M50 90 L11 51 A22 22 0 0 1 50 16 A22 22 0 0 1 89 51 Z"
+    return f"""<svg class="field" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:3;filter:drop-shadow(0 0 40px {MAGENTA}88);"
+width="{size}" height="{size}" viewBox="0 0 100 100"><defs>
+<linearGradient id="h{seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CORAL}"/><stop offset=".35" stop-color="{MAGENTA}"/>
+<stop offset=".55" stop-color="#2B1C3A"/><stop offset=".75" stop-color="{TEAL}"/><stop offset="1" stop-color="{LIME}"/></linearGradient>
+<radialGradient id="hs{seed}" cx=".32" cy=".3" r=".35"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<path d="{d}" fill="url(#h{seed})"/><path d="{d}" fill="url(#hs{seed})"/></svg>"""
 
 
-def squiggle(x, y, w, color, sw=26, amp=40, waves=5, rot=0):
-    """Three parallel contour lines across the slide."""
-    import math
-    h = amp * 2 + sw * 6
-    paths = []
-    for j in range(3):
-        pts = [f"{t:.1f},{amp + sw + j*sw*1.6 + amp*0.8*math.sin(t/w*waves*math.pi + j*0.6) + amp*0.3*math.sin(t/w*waves*2.3*math.pi):.1f}"
-               for t in range(0, int(w) + 1, 8)]
-        paths.append(f'<path d="M{" L".join(pts)}" fill="none" stroke="{color}" stroke-width="{max(3, sw/5):.0f}" stroke-linecap="round"/>')
-    return svg(x, y, w, h, "".join(paths), rot)
+def globe(x, y, size, seed=7):
+    """Iridescent planet, as on the Audio Twin cards."""
+    r = size / 2
+    return f"""<div class="field" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;overflow:hidden;
+box-shadow:0 0 120px {LIME}55, inset -60px -40px 120px #000c;z-index:2;">
+{swirl(0, size, seed, (TEAL, "#1B2B5A", LIME, PERI, "#0E3B3A", MAGENTA), 260, False).replace('width="1080"', f'width="{size}"').replace('viewBox="0 0 1080', f'viewBox="0 0 {size}')}
+</div>"""
 
 
-def burst(x, y, size, color, points=16, rot=0):
-    """Solid planet with contour lines (replaces the old starburst)."""
-    c = size / 2
-    lines = "".join(f'<path d="{_wobble(c, c*0.8*(1 - i/7), i*0.5 + rot/10, 0.09)}" fill="none" stroke="#141A3F" stroke-opacity=".18" stroke-width="3"/>'
-                    for i in range(6))
-    return svg(x, y, size, size, f'<circle cx="{c}" cy="{c}" r="{c}" fill="{color}"/>{lines}', rot)
+def ranks(rows, x, y, w, size=44, gap=1.32, num=True):
+    lines = "".join(f'<div style="display:flex;gap:22px;"><span style="width:40px;opacity:.9">{i}</span><span>{t}</span>'
+                    f'{f"<span style=margin-left:auto;opacity:.6>{n}</span>" if n is not None else ""}</div>'
+                    for i, (t, n) in enumerate(rows, 1))
+    return f'<div class="l val" style="left:{x}px;top:{y}px;width:{w}px;font-size:{size}px;line-height:{gap};">{lines}</div>'
 
 
-def soundbars(x, y, w, h, color, heights):
-    n = len(heights); bw = w / n * 0.62; gap = w / n
-    inner = "".join(f'<rect x="{i*gap:.1f}" y="{h - h*v:.1f}" width="{bw:.1f}" height="{h*v:.1f}" rx="{bw/2:.1f}" fill="{color}"/>'
-                    for i, v in enumerate(heights))
-    return svg(x, y, w, h, inner)
+S = []
 
-
-def pillbars(rows, maxv, width, colors, fg, label_w=340, h=64):
-    out = []
-    for (label, val), col in zip(rows, colors):
-        w = max(h, int(width * val / maxv))
-        out.append(f"""<div style="display:flex;align-items:center;margin:0 0 20px;">
-  <div class="h" style="width:{label_w}px;font-size:38px;color:{fg};">{label}</div>
-  <div class="pill" style="height:{h}px;width:{w}px;background:{col};display:flex;align-items:center;justify-content:flex-end;padding-right:22px;">
-    <span class="big" style="font-size:44px;color:{WHITE if col in (BLACK, BLUE) else BLACK};">{val}</span></div>
-</div>""")
-    return "".join(out)
-
-
-SLIDES = []
-
-# 1. Cover
-SLIDES.append(page(GREEN, BLACK, f"""
-{blob(-200, 760, 720, PINK, 20)}
-{rings(600, -300, 600, BLACK, 5, 14)}
-{squiggle(40, 1080, 520, BLACK, 22, 30, 4)}
-<img class="z" src="p95.jpg" style="right:64px;top:190px;width:450px;height:800px;border-radius:28px;border:8px solid {BLACK};">
-<div class="z big" style="left:56px;top:150px;font-size:240px;">20<br>26</div>
-<div class="z big" style="left:60px;top:600px;font-size:92px;">Your<br>Comedy<br>Wrapped</div>
-<div class="z h" style="left:64px;top:930px;font-size:40px;line-height:1.1;">Let's look back at<br>your year on stage.</div>
-<div class="z h" style="right:64px;top:1020px;font-size:34px;">Artem Mashkov</div>
-""", 1, logo="black"))
+# 1. Cover: summary-share style photo on a swirl
+S.append(page(LIME, f"""
+{swirl(0, 860, 3)}
+<img class="l" src="p95.jpg" style="left:240px;top:170px;width:600px;height:600px;object-fit:cover;object-position:50% 30%;z-index:4;">
+<div class="c big" style="top:860px;font-size:118px;">Your 2026<br>Comedy<br>Wrapped</div>
+<div class="c lab" style="top:1200px;color:#fff;">Artem Mashkov. Let's look back at your year on stage.</div>
+"""))
 
 # 2. Shows
-SLIDES.append(page(BLACK, WHITE, f"""
-{rings(520, 520, 760, PINK, 7, 22)}
-<div class="z h" style="left:64px;top:190px;font-size:54px;">This year you hit the stage</div>
-<div class="z big" style="left:44px;top:270px;font-size:540px;color:{GREEN};">101</div>
-<div class="z big" style="left:64px;top:760px;font-size:130px;">times</div>
-<div class="z h" style="left:64px;top:900px;font-size:44px;line-height:1.25;">
-<span class="big" style="font-size:66px;color:{GREEN};">56</span> in the US<br>
-<span class="big" style="font-size:66px;color:{PINK};">43</span> in Switzerland<br>
-<span class="big" style="font-size:66px;color:{LILAC};">2</span> in Malta<br>That's 3 countries.</div>
-""", 2, src="Jan 1 to Dec 3, 2026. Confirmed shows only."))
+S.append(page(PERI, f"""
+{ripple(LIME, PERI, "112%", 0, 1350)}
+<div class="c val" style="top:220px;font-size:52px;">This year you hit the stage</div>
+<div class="c big" style="top:330px;font-size:420px;text-shadow:0 0 60px {VIOLET};">101</div>
+<div class="c val" style="top:740px;font-size:72px;">times</div>
+<div class="c lab" style="top:860px;color:#fff;font-size:36px;line-height:1.4;">56 in the US. 43 in Switzerland. 2 in Malta.<br>That's 3 countries.</div>
+""", "Jan 1 to Dec 3, 2026. Confirmed shows only."))
 
 # 3. Stage time
-SLIDES.append(page(PINK, BLACK, f"""
-{soundbars(64, 620, 952, 200, BLACK, [.3,.55,.8,.45,1,.7,.35,.9,.6,.4,.85,.5,.95,.65,.3,.75,.55,.9,.4,.6])}
-{blob(700, -160, 520, LIME, 40)}
-<div class="z h" style="left:64px;top:190px;font-size:54px;">You spent</div>
-<div class="z big" style="left:44px;top:260px;font-size:400px;">630+</div>
-<div class="z big" style="left:64px;top:890px;font-size:64px;">minutes on stage.<br>That's 10.5 hours.</div>
-<div class="z h" style="left:64px;top:1060px;width:950px;font-size:40px;line-height:1.2;">
-Your longest set: 14 min at<br>Expat Comedy Night, Geneva, Sep 17.</div>
-""", 3, src="Measured off tape on 90 of 101 shows in 2026. The other 11 aren't counted, so the real total is higher.", logo="black"))
+S.append(page(CORAL, f"""
+{ripple(CORAL, ORANGE, "-12%", 0, 900, fade="to bottom")}
+<div class="c val" style="top:420px;font-size:52px;">You spent</div>
+<div class="c big" style="top:510px;font-size:300px;text-shadow:0 0 60px {ORANGE}88;">630+</div>
+<div class="c val" style="top:810px;font-size:56px;">minutes on stage</div>
+<div class="c lab" style="top:920px;color:#fff;font-size:36px;line-height:1.4;">That's 10.5 hours.<br>Your longest set: 14 min at<br>Expat Comedy Night, Geneva, Sep 17.</div>
+""", "Measured off tape on 90 of 101 shows in 2026. The other 11 aren't counted, so the real total is higher."))
 
 # 4. Rooms
-SLIDES.append(page(BLUE, WHITE, f"""
-{burst(640, 120, 420, LIME, 14, 8)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">You played</div>
-<div class="z big" style="left:44px;top:240px;font-size:340px;">22</div>
-<div class="z h" style="left:64px;top:560px;font-size:54px;">different rooms. Your top rooms:</div>
-<div class="z big" style="left:735px;top:290px;font-size:64px;color:{BLACK};text-align:center;width:220px;line-height:1;">3<br>countries</div>
-<div class="z" style="left:64px;top:690px;">
-{pillbars([("Flanagan's", 17), ("The Buddha Room", 15), ("Comedy Club 13", 15), ("The Stand", 14), ("NY Comedy Club", 9)], 17, 560, [GREEN, PINK, LIME, LILAC, ORANGE], WHITE)}
-</div>
-""", 4, src="Shows per room, 2026."))
+S.append(page(LIME, f"""
+{glow(560, -200, 700, VIOLET, 120, .7)}{glow(-200, 900, 600, LIME, 140, .35)}
+<div class="l val" style="left:70px;top:200px;font-size:52px;">You played</div>
+<div class="l big" style="left:62px;top:270px;font-size:300px;">22</div>
+<div class="l val" style="left:70px;top:560px;font-size:52px;">different rooms</div>
+<div class="l lab" style="left:70px;top:680px;">Top Rooms</div>
+{ranks([("Flanagan's", 17), ("The Buddha Room", 15), ("Comedy Club 13", 15), ("The Stand", 14), ("NY Comedy Club", 9)], 70, 730, 900, 50)}
+""", "Shows per room, 2026."))
 
-# 5. Joke bank
-SLIDES.append(page(LIME, BLACK, f"""
-{blob(620, -200, 640, ORANGE, 0)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your joke bank grew to</div>
-<div class="z big" style="left:44px;top:240px;font-size:400px;">238</div>
-<div class="z" style="left:64px;top:660px;">
-{pillbars([("Tested", 79), ("Raw", 54), ("Premises", 47), ("Workshopping", 30)], 79, 560, [BLACK]*4, BLACK)}
-</div>
-<style>.z .pill .big {{ color:{LIME} !important; }}</style>
-<div class="z h" style="left:64px;top:1110px;font-size:42px;">79 of them made it to the stage.</div>
-""", 5, src="Notion Jokes DB, Dec 3, 2026. Counts jokes, bits and premises (incl. 28 retired).", logo="black"))
+# 5. Comedy place
+S.append(page(LIME, f"""
+{swirl(0, 760, 11, (TEAL, "#0D3B2E", LIME, "#1B2B5A", PERI, TEAL), 380)}
+<div class="c val" style="top:760px;font-size:44px;">Your comedy place</div>
+<div class="c big" style="top:840px;font-size:104px;">An Irish pub in Switzerland</div>
+<div class="c lab" style="top:1110px;color:#fff;font-size:36px;">Flanagan's, Geneva. You played it 17 times.</div>
+""", "Your most-played room in the 2026 shows log."))
 
-# 6. #1 on tape
-SLIDES.append(page(BLACK, WHITE, f"""
-{burst(560, 360, 600, GREEN, 18, 0)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your top joke of 2026</div>
-<div class="z big" style="left:60px;top:260px;font-size:150px;color:{PINK};">Both of<br>the bad<br>guys</div>
-<div class="z big" style="left:640px;top:560px;width:440px;text-align:center;font-size:150px;color:{BLACK};">8.13</div>
-<div class="z h" style="left:640px;top:700px;width:440px;text-align:center;font-size:36px;color:{BLACK};">laughs a minute</div>
-<div class="z h" style="left:64px;top:930px;font-size:44px;line-height:1.3;">Your runner-up</div>
-<div class="z big" style="left:60px;top:1000px;font-size:96px;color:{GREEN};">Safe Word <span style="color:{WHITE};font-size:72px;">7.94</span></div>
-""", 6, src="Tape score = average laughs/min of the 3 best taped deliveries (2 minimum). Both scores come only from 2026 tapes (through Oct 7)."))
+# 6. Top joke
+S.append(page(CORAL, f"""
+{glow(140, 120, 800, MAGENTA, 160, .45)}{glow(300, 260, 480, CORAL, 120, .5)}
+<div class="c val" style="top:220px;font-size:48px;">Your top joke of 2026</div>
+<div class="c big" style="top:320px;font-size:124px;">Both of the Bad Guys</div>
+<div class="c big" style="top:740px;font-size:170px;color:#fff;">8.13</div>
+<div class="c val" style="top:910px;font-size:44px;">laughs a minute</div>
+<div class="c lab" style="top:1030px;color:#fff;font-size:36px;">Runner-up: Safe Word, 7.94</div>
+""", "Tape score = average laughs/min of the 3 best taped deliveries (2 minimum). Both scores come only from 2026 tapes (through Oct 7)."))
 
 # 7. Most played
-SLIDES.append(page(ORANGE, BLACK, f"""
-{rings(660, 420, 420, BLACK, 7, 10)}
-{squiggle(40, 830, 1000, PINK, 24, 28, 7)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your most-played joke</div>
-<div class="z big" style="left:56px;top:300px;font-size:200px;">ChatKGB</div>
-<div class="z h" style="left:64px;top:690px;font-size:46px;">You told it at <span class="big" style="font-size:110px;">28</span> shows.</div>
-<div class="z h" style="left:64px;top:960px;font-size:42px;line-height:1.4;">
-2&nbsp; Swiss French Breakup <span style="opacity:.55">26</span><br>
-3&nbsp; Safe Word <span style="opacity:.55">25</span><br>
-4&nbsp; Unsustainable <span style="opacity:.55">24</span></div>
-""", 7, src="2026 shows each joke is logged on in Notion (taped and analysed shows only).", logo="black"))
+S.append(page(PERI, f"""
+{ripple(PERI, TEAL, "118%", 500, 850)}
+<div class="l val" style="left:70px;top:200px;font-size:52px;">Your most-played joke</div>
+<div class="l big" style="left:64px;top:280px;font-size:160px;">ChatKGB</div>
+<div class="l val" style="left:70px;top:500px;font-size:48px;color:#fff;">You told it at 28 shows.</div>
+<div class="l lab" style="left:70px;top:660px;">Top Jokes</div>
+{ranks([("ChatKGB", 28), ("Swiss French Breakup", 26), ("Safe Word", 25), ("Unsustainable", 24)], 70, 710, 900, 50)}
+""", "2026 shows each joke is logged on in Notion (taped and analysed shows only)."))
 
 # 8. Top genre
-GEN = [("Political", 14, GREEN), ("General", 13, PINK), ("Russian", 11, LIME), ("Spicy", 11, ORANGE), ("Swiss", 11, WHITE), ("Dark", 10, BLACK)]
-SLIDES.append(page(LILAC, BLACK, f"""
-{blob(560, -180, 620, PINK, 60)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your top genre was</div>
-<div class="z big" style="left:52px;top:250px;font-size:200px;">Political</div>
-<div class="z" style="left:64px;top:500px;">
-{pillbars([(g, v) for g, v, _ in GEN], 14, 600, [c for _, _, c in GEN], BLACK, label_w=230, h=70)}
+S.append(page(LIME, f"""
+{glow(420, -160, 820, TEAL, 150, .45)}{glow(-240, 700, 700, VIOLET, 150, .55)}
+<div class="l val" style="left:70px;top:200px;font-size:52px;">Your top genre</div>
+<div class="l big" style="left:64px;top:280px;font-size:200px;">Political</div>
+<div class="l lab" style="left:70px;top:560px;">Top Genres</div>
+{ranks([("Political", 14), ("General", 13), ("Russian", 11), ("Spicy", 11), ("Swiss", 11), ("Dark", 10)], 70, 610, 900, 48)}
+<div class="l lab" style="left:70px;top:1070px;color:#fff;font-size:36px;">Russian came close. Which is also political.</div>
+""", "Active jokes (Tested + Workshopping) by theme, Notion. Plus 4 more in Russian."))
+
+# 9. Joke bank
+S.append(page(CORAL, f"""
+{ripple(CORAL, MAGENTA, "50%", 0, 1350, 34, "to bottom")}
+<div class="field" style="inset:0;background:radial-gradient(circle at 50% 50%, {INK}ee 0, {INK}aa 30%, transparent 60%);"></div>
+<div class="c val" style="top:330px;font-size:52px;">Your joke bank grew to</div>
+<div class="c big" style="top:420px;font-size:330px;">238</div>
+<div class="c lab" style="top:770px;color:#fff;font-size:38px;line-height:1.45;">79 Tested. 54 Raw.<br>47 Premises. 30 Workshopping.</div>
+<div class="c val" style="top:960px;font-size:44px;">79 of them made it to the stage.</div>
+""", "Notion Jokes DB, Dec 3, 2026. Counts jokes, bits and premises (incl. 28 retired)."))
+
+# 10. Longest laugh + top show (summary-share two-column layout)
+S.append(page(PERI, f"""
+{swirl(0, 560, 21, (VIOLET, PERI, MAGENTA, TEAL, "#2A1E6B", CORAL), 360)}
+<div class="l lab" style="left:70px;top:620px;">Longest Laugh</div>
+<div class="l big" style="left:66px;top:670px;font-size:150px;">15.5 sec</div>
+<div class="l val" style="left:70px;top:830px;font-size:38px;color:#fff;">Dangerous Hug<br>New York Comedy Club, Apr 5</div>
+<div class="l lab" style="left:70px;top:980px;">Top-Rated Show</div>
+<div class="l big" style="left:66px;top:1030px;font-size:110px;">9.1/10</div>
+<div class="l val" style="left:520px;top:1040px;font-size:38px;color:#fff;line-height:1.25;">Management Showcase<br>The Stand, Jan 24</div>
+""", "Longest laugh: Studio tape analysis. Show rating: Studio 1-10 score in the Workbook shows log."))
+
+# 11. Stage status (Sound Status)
+S.append(page(PERI, f"""
+{glow(190, 100, 700, VIOLET, 140, .75)}
+{heart(380, 170, 320, -8, 1)}{heart(220, 420, 170, 14, 2)}{heart(700, 430, 150, -16, 3)}
+<div class="c val" style="top:720px;font-size:44px;">Your stage status</div>
+<div class="c big" style="top:790px;font-size:96px;">Long-Distance Relationship</div>
+<div class="c lab" style="top:1090px;color:#fff;font-size:34px;line-height:1.4;">New York <b>56</b>. Switzerland <b>43</b>. Malta <b>2</b>.<br>You made it work across 3 countries.</div>
+""", "Shows by country, 2026 shows log."))
+
+# 12. Comedy twin (Audio Twin)
+S.append(page(LIME, f"""
+{glow(150, 200, 800, "#1E5B2F", 160, .8)}
+{globe(250, 150, 580, 7)}
+<div class="c val" style="top:800px;font-size:46px;">Don't freak out, but<br>you have a comedy twin</div>
+<div class="c big" style="top:940px;font-size:140px;">Sam Morril</div>
+<div class="c lab" style="top:1110px;color:#fff;font-size:34px;">Dark one-liners. Flat delivery. No wasted words.</div>
+""", "Your craft twin from your own study list."))
+
+# 13. Year as a book
+S.append(page(CORAL, f"""
+{glow(200, 160, 700, MAGENTA, 160, .4)}
+<div class="c val" style="top:170px;font-size:48px;">Your year as a book</div>
+<div class="l" style="left:270px;top:270px;width:540px;height:780px;border-radius:8px 20px 20px 8px;overflow:hidden;z-index:4;
+  box-shadow:inset 22px 0 0 rgba(0,0,0,.25), 0 30px 80px #000a;">
+  {swirl(0, 780, 31, (CORAL, ORANGE, MAGENTA, PERI, TEAL, LIME), 300, False).replace('width="1080"', 'width="540"')}
+  <div style="position:absolute;z-index:2;inset:0;background:linear-gradient(to bottom, transparent 30%, {INK}dd 62%);"></div>
+  <div style="position:absolute;z-index:3;left:56px;right:40px;top:390px;color:#fff;">
+    <div class="lab" style="font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:{CORAL};">A memoir</div>
+    <div class="big" style="font-size:66px;margin-top:14px;">Both of the Bad Guys</div>
+    <div class="lab" style="font-size:24px;margin-top:22px;line-height:1.3;">One Russian-Jewish-American's year on stage</div>
+  </div>
+  <div class="val" style="position:absolute;z-index:3;bottom:40px;left:56px;font-size:26px;color:{CORAL};">Artem Mashkov</div>
 </div>
-<style>.z .pill:nth-child(1) {{}}</style>
-<div class="z h" style="left:64px;top:1080px;width:950px;font-size:46px;line-height:1.15;">
-Russian came close.<br>Which is also political.</div>
-""", 8, src="Active jokes (Tested + Workshopping) by theme, Notion. Plus 4 more in Russian.", logo="black"))
+""", "Titled after your top joke of 2026."))
 
-# 9. Longest laugh / quietest
-SLIDES.append(page(GREEN, BLACK, f"""
-<div class="g" style="left:0;top:690px;width:1080px;height:660px;background:{BLACK};"></div>
-{burst(800, 150, 240, PINK, 12, 10)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your longest laugh lasted</div>
-<div class="z big" style="left:44px;top:250px;font-size:300px;">15.5<span style="font-size:130px"> sec</span></div>
-<div class="z h" style="left:64px;top:560px;font-size:42px;">Dangerous Hug. New York Comedy Club, Apr 5.</div>
-<div class="z h" style="left:64px;top:770px;font-size:54px;color:{WHITE};">Your top-rated show</div>
-<div class="z big" style="left:60px;top:850px;font-size:130px;color:{PINK};">9.1 / 10</div>
-<div class="z h" style="left:64px;top:1000px;font-size:44px;color:{WHITE};line-height:1.25;">
-Management Showcase, The Stand, Jan 24.</div>
-<style>.foot, .src {{ color:{WHITE}; }}</style>
-""", 9, src="Longest laugh: Studio tape analysis. Show rating: Studio 1-10 score in the Workbook shows log.", logo="black"))
+# 14. Stage age (Listening Age)
+S.append(page(PERI, f"""
+{ripple(LIME, PERI, "-8%", 0, 1350, 26, "to bottom")}
+<div class="c val" style="top:470px;font-size:52px;">New year, new stage age?</div>
+<div class="c big" style="top:560px;font-size:400px;text-shadow:0 0 70px {VIOLET};">1</div>
+<div class="c lab" style="top:960px;color:#fff;font-size:36px;line-height:1.4;">16 months since your first time on stage.<br>101 shows this year alone.</div>
+""", "Doing stand-up since July 28, 2025."))
 
-# 10. Credit + outro
-SLIDES.append(page(BLACK, WHITE, f"""
-<img class="z" src="p93.jpg" style="left:64px;top:150px;width:952px;height:535px;border-radius:28px;">
-<div class="z h" style="left:64px;top:740px;font-size:40px;color:{GREEN};">Your highlight of 2026</div>
-<div class="z big" style="left:60px;top:800px;font-size:112px;">Laughing Buddha<br>Festival Finalist</div>
-<div class="z h" style="left:64px;top:1020px;width:950px;font-size:40px;line-height:1.2;">
-Prelims, quarters, semis, final.<br>The Buddha Room, Nov 5.</div>
-<div class="z h" style="left:64px;top:1170px;font-size:34px;color:{GREEN};">Thanks for an amazing year. See you in 2027.</div>
-""", 10))
+# 15. Highlight
+S.append(page(CORAL, f"""
+{glow(100, 600, 900, MAGENTA, 170, .35)}
+<img class="l" src="p93.jpg" style="left:64px;top:180px;width:952px;height:535px;border-radius:24px;">
+<div class="l lab" style="left:70px;top:770px;">Your highlight of 2026</div>
+<div class="l big" style="left:66px;top:820px;font-size:92px;">Laughing Buddha Festival Finalist</div>
+<div class="l lab" style="left:70px;top:1050px;color:#fff;font-size:34px;line-height:1.4;">Prelims, quarters, semis, final. The Buddha Room, Nov 5.<br>Thanks for an amazing year. See you in 2027.</div>
+"""))
 
-# ---- parody of this year's recap features ----
-HEART = '<path d="M50 88 L12 50 A22 22 0 0 1 50 18 A22 22 0 0 1 88 50 Z" fill="{c}"/>'
+# 16. Summary share card
+S.append(page(CORAL, f"""
+{swirl(0, 640, 5)}
+<img class="l" src="p95.jpg" style="left:290px;top:150px;width:500px;height:500px;object-fit:cover;object-position:50% 28%;z-index:4;">
+<div class="l lab" style="left:70px;top:720px;">Top Rooms</div>
+{ranks([("Flanagan's", None), ("Buddha Room", None), ("Comedy Club 13", None), ("The Stand", None), ("NY Comedy Club", None)], 70, 765, 460, 34, 1.4)}
+<div class="l lab" style="left:560px;top:720px;">Top Jokes</div>
+{ranks([("ChatKGB", None), ("Swiss Breakup", None), ("Safe Word", None), ("Unsustainable", None)], 560, 765, 460, 34, 1.4)}
+<div class="l lab" style="left:70px;top:1030px;">Shows</div>
+<div class="l big" style="left:66px;top:1075px;font-size:84px;">101</div>
+<div class="l lab" style="left:560px;top:1030px;">Top Genre</div>
+<div class="l big" style="left:556px;top:1075px;font-size:84px;">Political</div>
+"""))
 
-# Comedy Place (spin on "Listening Place")
-SLIDES.append(page(ORANGE, BLACK, f"""
-{rings(620, 640, 560, BLACK, 7, 12)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your comedy place is</div>
-<div class="z big" style="left:56px;top:250px;font-size:150px;line-height:.9;">An Irish pub<br>in Switzer&shy;land</div>
-<div class="z h" style="left:64px;top:760px;width:560px;font-size:44px;line-height:1.2;">Flanagan's, Geneva.<br>You played it <span class="big" style="font-size:80px;">17</span> times.</div>
-""", 0, src="Your most-played room in the 2026 shows log.", logo="black"))
-
-# Stage Status (spin on "Sound Status")
-SLIDES.append(page(PINK, BLACK, f"""
-{svg(720, 170, 290, 290, HEART.format(c=BLACK), -8, "0 0 100 100")}
-{svg(820, 1000, 200, 200, HEART.format(c=LIME), 12, "0 0 100 100")}
-{svg(690, 1110, 130, 130, HEART.format(c=WHITE), -18, "0 0 100 100")}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your stage status</div>
-<div class="z big" style="left:56px;top:290px;font-size:158px;">Long-<br>Distance<br>Relation&shy;ship</div>
-<div class="z h" style="left:64px;top:900px;width:950px;font-size:44px;line-height:1.3;">
-New York 56. Switzerland 43. Malta 2.<br>You made it work across 3 countries.</div>
-""", 0, src="Shows by country, 2026 shows log.", logo="black"))
-
-# Comedy Twin (spin on "Audio Twin")
-SLIDES.append(page(LILAC, BLACK, f"""
-{burst(640, 820, 400, GREEN, 16, 0)}
-{blob(700, 560, 260, PINK, 30)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Meet your comedy twin</div>
-<div class="z big" style="left:56px;top:250px;font-size:200px;">Sam<br>Morril</div>
-<div class="z h" style="left:64px;top:690px;width:900px;font-size:46px;line-height:1.25;">Dark one-liners.<br>Flat delivery.<br>No wasted words.</div>
-""", 0, src="Your craft twin from your own study list.", logo="black"))
-
-# Year as a Book
-SLIDES.append(page(BLUE, WHITE, f"""
-{squiggle(-40, 1080, 640, GREEN, 22, 26, 5)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your year as a book</div>
-<div class="z" style="left:290px;top:290px;width:500px;height:700px;background:{LIME};border-radius:10px 22px 22px 10px;
-  box-shadow:inset 26px 0 0 rgba(0,0,0,.18), 18px 18px 0 {BLACK};padding:70px 46px 0 70px;color:{BLACK};">
-  <div class="h" style="font-size:26px;letter-spacing:.06em;text-transform:uppercase;">A memoir</div>
-  <div class="big" style="font-size:96px;margin-top:26px;">Both of the Bad Guys</div>
-  <div class="h" style="font-size:30px;margin-top:40px;line-height:1.2;">One Russian-Jewish-American's year on stage</div>
-  <div class="h" style="position:absolute;bottom:44px;left:70px;font-size:30px;">Artem Mashkov</div>
-</div>
-""", 0, src="Titled after your top joke of 2026."))
-
-# Stage Age (spin on "Listening Age")
-SLIDES.append(page(GREEN, BLACK, f"""
-{rings(600, -160, 600, BLACK, 6, 12)}
-<div class="z h" style="left:64px;top:170px;font-size:54px;">Your stage age is</div>
-<div class="z big" style="left:44px;top:240px;font-size:620px;">1</div>
-<div class="z h" style="left:64px;top:860px;width:950px;font-size:44px;line-height:1.25;">16 months since your first time on stage.<br>101 shows this year alone.</div>
-""", 0, src="Doing stand-up since July 28, 2025.", logo="black"))
-
-ORDER = [0, 1, 2, 3, 10, 5, 6, 7, 4, 8, 11, 12, 13, 14, 9]
-SLIDES = [SLIDES[i] for i in ORDER]
-SLIDES = [h.replace("__N__", f"{k:02d}").replace("__T__", f"{len(SLIDES):02d}") for k, h in enumerate(SLIDES, 1)]
+S = [h.replace("__N__", f"{k:02d}").replace("__T__", f"{len(S):02d}") for k, h in enumerate(S, 1)]
 
 
 def main():
     prep()
-    for i, html in enumerate(SLIDES, 1):
+    for f in OUT.glob("wrapped_*.png"):
+        f.unlink()
+    for i, html in enumerate(S, 1):
         (HERE / f"_s{i:02d}.html").write_text(html, encoding="utf-8")
-    subprocess.run(["node", str(HERE / "render.js"), str(HERE), str(len(SLIDES))], check=True)
+    subprocess.run(["node", str(HERE / "render.js"), str(HERE), str(len(S))], check=True)
     for f in HERE.glob("_s*.html"):
         f.unlink()
 
