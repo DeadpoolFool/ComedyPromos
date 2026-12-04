@@ -158,7 +158,7 @@ SLIDES.append(page(PINK, BLACK, f"""
 <div class="z big" style="left:44px;top:260px;font-size:400px;">630+</div>
 <div class="z big" style="left:64px;top:900px;font-size:100px;">10.5 hours</div>
 <div class="z h" style="left:64px;top:1020px;width:950px;font-size:40px;line-height:1.2;">
-Longest set: 23.2 min,<br>hosting an open mic in Geneva.</div>
+Longest set: 14 min,<br>Expat Comedy Night, Geneva, Sep 17.</div>
 """, 3, src="Measured off tape on 90 of 101 shows in 2026. The other 11 aren't counted, so the real total is higher.", logo="black"))
 
 # 4. Rooms

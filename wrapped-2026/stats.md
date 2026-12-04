@@ -7,7 +7,7 @@ Pulled 2026-12-03 (NY time). Nothing is invented; estimates and gaps are marked.
 | 2 | 101 shows | Workbook > Shows, dated 1/1-12/3/2026 | Excludes 11/8 (canceled) and 3 bookings still marked unverified/planned in the log: 11/13 MC Jin house show, 11/28 Stand, 11/29 NYCC. If they happened, it's 104. 12/9 Comedy Line not counted. |
 | 2 | 56 US / 43 Switzerland / 2 Malta | Venue column | ESTIMATE on 7 shows: Diff Sociobar (Odd Wednesday) placed in Switzerland by date. Flavors (Cabaret of Curiosities, 9/7) is Malta per Artem, venue cell updated 2026-12-03. |
 | 3 | 630+ minutes (629.5), 10.5 h | Length column, rows without the "measured stage minutes unverified" audit flag | 90 of 101 shows measured. 11 have no measured length, so this is a floor. |
-| 3 | Longest set 23.2 min | 10/11 GoSocial Open Mic (hosted), Flanagan's | Hosting time, across 5 partial tapes. |
+| 3 | Longest set 14 min | 9/17 Expat Comedy Night, Flanagan's | Excludes the 10/11 GoSocial mic he hosted (23.2 min), per Artem. |
 | 4 | 22 rooms; Flanagan's 17, Buddha Room 15, Comedy Club 13 15, The Stand 14, NYCC 9 | Venue column, normalized | Flanagan's counts Expat Comedy Night + GoSocial. |
 | 5 | 238 in bank: 79 Tested, 30 Workshopping, 54 Raw, 47 Premise, 28 Retired | Notion Jokes DB, Status | Not "written in 2026": the DB was migrated in June, so creation dates can't tell. |
 | 6 | Both of The Bad Guys 8.13, Safe Word 7.94 | Tape Rankings CSV 2026-10-07 | All 3 best deliveries of both are 2026 tapes. Ranks 3-5 dropped: their scores mix in 2025 tapes. |
