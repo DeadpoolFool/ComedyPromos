@@ -14,9 +14,22 @@ OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
 PHOTOS = Path("/mnt/project-files/photos/lbc-prelim-2026-10-17/picks")
 
-# Streaming-recap palette (no logos or wordmarks from any brand)
+# 2026 recap look (secondhand description: ice blue, periwinkle and coral blends,
+# heavy narrow slanted caps, globe + topographic contours). No logos or wordmarks.
+# Old names kept so slide code reads the same: GREEN = ice, PINK = coral, etc.
 GREEN, BLACK, PINK, LILAC, LIME, ORANGE, BLUE, WHITE = (
-    "#1ED760", "#121212", "#FF5FA2", "#C9B6FF", "#E8FF5A", "#FF6B35", "#2D46B9", "#FFFFFF")
+    "#BDEFF6", "#141A3F", "#FF7F6E", "#A3ACFF", "#E4FAFC", "#FFB39C", "#5A62E6", "#FFFFFF")
+
+# Each flat background becomes a soft blend, like the 2026 artwork.
+GRAD = {
+    GREEN: f"linear-gradient(160deg, #E4FAFC 0%, {GREEN} 38%, {LILAC} 100%)",
+    PINK: f"linear-gradient(165deg, #FFD0C4 0%, {PINK} 45%, #B9A2F0 100%)",
+    LILAC: f"linear-gradient(150deg, #D9F5FA 0%, {LILAC} 55%, #FF9E8C 100%)",
+    LIME: f"linear-gradient(170deg, #F4FDFE 0%, {GREEN} 55%, #FFC4B4 100%)",
+    ORANGE: f"linear-gradient(155deg, #FFE1D6 0%, {ORANGE} 40%, {LILAC} 100%)",
+    BLUE: f"linear-gradient(160deg, #7C85FF 0%, {BLUE} 50%, #2A2F8F 100%)",
+    BLACK: f"radial-gradient(120% 80% at 85% 10%, #3A3F9E 0%, {BLACK} 55%), {BLACK}",
+}
 
 
 def prep():
@@ -37,13 +50,13 @@ def prep():
 
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@1,800;1,900&family=Fira+Sans+Condensed:wght@500;600;700&display=swap');
 * { margin:0; padding:0; box-sizing:border-box; }
-body { width:1080px; height:1350px; overflow:hidden; position:relative; font-family:'Inter Tight'; font-weight:700; }
-.big { font-weight:900; letter-spacing:-0.045em; line-height:.86; }
-.h { font-weight:800; letter-spacing:-0.02em; }
+body { width:1080px; height:1350px; overflow:hidden; position:relative; font-family:'Fira Sans Condensed'; font-weight:600; }
+.big { font-family:'Fira Sans Extra Condensed'; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:-0.01em; line-height:.84; }
+.h { font-weight:700; letter-spacing:-0.005em; }
 .logo { position:absolute; top:52px; right:60px; width:92px; z-index:9; }
-.kicker { position:absolute; top:66px; left:64px; font-size:26px; font-weight:800; letter-spacing:-0.01em; z-index:9; }
+.kicker { position:absolute; top:66px; left:64px; font-size:30px; font-family:'Fira Sans Extra Condensed'; font-style:italic; font-weight:900; text-transform:uppercase; letter-spacing:.02em; z-index:9; }
 .foot { position:absolute; bottom:46px; left:64px; right:64px; display:flex; justify-content:space-between;
         font-size:24px; font-weight:800; z-index:9; }
 .src { position:absolute; bottom:92px; left:64px; right:64px; font-size:19px; font-weight:500;
@@ -56,7 +69,7 @@ body { width:1080px; height:1350px; overflow:hidden; position:relative; font-fam
 
 def page(bg, fg, body, n, src="", logo="white"):
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
-body {{ background:{bg}; color:{fg}; }}</style></head><body>
+body {{ background:{GRAD.get(bg, bg)}; color:{fg}; }}</style></head><body>
 <img class="logo" src="logo_{logo}.png">
 <div class="kicker">2026 Comedy Wrapped</div>
 {body}
@@ -72,36 +85,58 @@ def svg(x, y, w, h, inner, rot=0, vb=None):
             f'viewBox="{vb}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>')
 
 
-def blob(x, y, size, color, rot=0):
-    d = ("M421,301Q402,402,301,444Q200,486,113,410Q26,334,47,217Q68,100,184,62"
-         "Q300,24,370,112Q440,200,421,301Z")
-    return svg(x, y, size, size, f'<path d="{d}" fill="{color}"/>', rot, "0 0 480 480")
+def _wobble(c, r, seed, amp=0.11, pts=140):
+    """Closed contour around (c, c): radius wobbles like a map isoline."""
+    import math
+    out = []
+    for i in range(pts + 1):
+        a = 2 * math.pi * i / pts
+        k = 1 + amp * (math.sin(3 * a + seed) * .55 + math.sin(5 * a + seed * 1.7) * .3 + math.sin(2 * a - seed) * .25)
+        out.append(f"{c + r*k*math.cos(a):.1f},{c + r*k*math.sin(a):.1f}")
+    return "M" + " L".join(out) + "Z"
+
+
+def blob(x, y, size, color, rot=0, n=9, sw=3):
+    """Topographic contour stack (replaces the old blob)."""
+    c = size / 2
+    inner = "".join(f'<path d="{_wobble(c, c*0.92*(1 - i/n), rot/20 + i*0.35)}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
+                    for i in range(n))
+    return svg(x, y, size, size, inner, rot)
 
 
 def rings(x, y, size, color, n=6, sw=18):
-    c = size / 2
-    inner = "".join(f'<circle cx="{c}" cy="{c}" r="{c - sw/2 - i*(c/n)}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
-                    for i in range(n) if c - sw/2 - i*(c/n) > 0)
-    return svg(x, y, size, size, inner)
+    """Wireframe globe (replaces the old rings)."""
+    c = size / 2; r = c - sw
+    sw = max(3, sw / 3)
+    g = [f'<circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="{color}" stroke-width="{sw*1.6}"/>']
+    for k in range(1, n):
+        rx = r * abs(__import__("math").cos(k * 3.14159 / (2 * n)))
+        g.append(f'<ellipse cx="{c}" cy="{c}" rx="{rx:.1f}" ry="{r}" fill="none" stroke="{color}" stroke-width="{sw}"/>')
+    for k in range(-n + 2, n - 1):
+        yy = c + r * k / (n - 1)
+        hw = (r*r - (yy - c)**2) ** .5
+        g.append(f'<ellipse cx="{c}" cy="{yy:.1f}" rx="{hw:.1f}" ry="{hw*0.12:.1f}" fill="none" stroke="{color}" stroke-width="{sw}"/>')
+    return svg(x, y, size, size, "".join(g), -18)
 
 
 def squiggle(x, y, w, color, sw=26, amp=40, waves=5, rot=0):
-    seg = w / waves
-    d = f"M0,{amp+sw}"
-    for i in range(waves):
-        d += f" q{seg/4},{-amp*2} {seg/2},0 t{seg/2},0"
-    return svg(x, y, w, amp*2 + sw*2, f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round"/>', rot)
+    """Three parallel contour lines across the slide."""
+    import math
+    h = amp * 2 + sw * 6
+    paths = []
+    for j in range(3):
+        pts = [f"{t:.1f},{amp + sw + j*sw*1.6 + amp*0.8*math.sin(t/w*waves*math.pi + j*0.6) + amp*0.3*math.sin(t/w*waves*2.3*math.pi):.1f}"
+               for t in range(0, int(w) + 1, 8)]
+        paths.append(f'<path d="M{" L".join(pts)}" fill="none" stroke="{color}" stroke-width="{max(3, sw/5):.0f}" stroke-linecap="round"/>')
+    return svg(x, y, w, h, "".join(paths), rot)
 
 
 def burst(x, y, size, color, points=16, rot=0):
-    import math
+    """Solid planet with contour lines (replaces the old starburst)."""
     c = size / 2
-    pts = []
-    for i in range(points * 2):
-        r = c if i % 2 == 0 else c * 0.72
-        a = math.pi * i / points
-        pts.append(f"{c + r*math.cos(a):.1f},{c + r*math.sin(a):.1f}")
-    return svg(x, y, size, size, f'<polygon points="{" ".join(pts)}" fill="{color}"/>', rot)
+    lines = "".join(f'<path d="{_wobble(c, c*0.8*(1 - i/7), i*0.5 + rot/10, 0.09)}" fill="none" stroke="#141A3F" stroke-opacity=".18" stroke-width="3"/>'
+                    for i in range(6))
+    return svg(x, y, size, size, f'<circle cx="{c}" cy="{c}" r="{c}" fill="{color}"/>{lines}', rot)
 
 
 def soundbars(x, y, w, h, color, heights):
@@ -128,7 +163,7 @@ SLIDES = []
 # 1. Cover
 SLIDES.append(page(GREEN, BLACK, f"""
 {blob(-200, 760, 720, PINK, 20)}
-{rings(560, -180, 620, BLACK, 5, 14)}
+{rings(600, -300, 600, BLACK, 5, 14)}
 {squiggle(40, 1080, 520, BLACK, 22, 30, 4)}
 <img class="z" src="p95.jpg" style="right:64px;top:190px;width:450px;height:800px;border-radius:28px;border:8px solid {BLACK};">
 <div class="z big" style="left:56px;top:150px;font-size:240px;">20<br>26</div>
@@ -197,8 +232,7 @@ SLIDES.append(page(BLACK, WHITE, f"""
 
 # 7. Most played
 SLIDES.append(page(ORANGE, BLACK, f"""
-{rings(640, -230, 560, BLACK, 9, 10)}
-<svg class="g" style="left:870px;top:0px" width="100" height="100"><circle cx="50" cy="50" r="50" fill="{PINK}"/></svg>
+{rings(660, 420, 420, BLACK, 7, 10)}
 {squiggle(40, 830, 1000, PINK, 24, 28, 7)}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Your most-played joke</div>
 <div class="z big" style="left:56px;top:300px;font-size:200px;">ChatKGB</div>
@@ -226,7 +260,7 @@ Russian came close.<br>Which is also political.</div>
 # 9. Longest laugh / quietest
 SLIDES.append(page(GREEN, BLACK, f"""
 <div class="g" style="left:0;top:690px;width:1080px;height:660px;background:{BLACK};"></div>
-{burst(720, 140, 330, PINK, 12, 10)}
+{burst(800, 150, 240, PINK, 12, 10)}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Your longest laugh lasted</div>
 <div class="z big" style="left:44px;top:250px;font-size:300px;">15.5<span style="font-size:130px"> sec</span></div>
 <div class="z h" style="left:64px;top:560px;font-size:42px;">Dangerous Hug. New York Comedy Club, Apr 5.</div>
@@ -252,7 +286,7 @@ HEART = '<path d="M50 88 L12 50 A22 22 0 0 1 50 18 A22 22 0 0 1 88 50 Z" fill="{
 
 # Comedy Place (spin on "Listening Place")
 SLIDES.append(page(ORANGE, BLACK, f"""
-{rings(560, 520, 640, BLACK, 7, 12)}
+{rings(620, 640, 560, BLACK, 7, 12)}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Your comedy place is</div>
 <div class="z big" style="left:56px;top:250px;font-size:150px;line-height:.9;">An Irish pub<br>in Switzer&shy;land</div>
 <div class="z h" style="left:64px;top:760px;width:560px;font-size:44px;line-height:1.2;">Flanagan's, Geneva.<br>You played it <span class="big" style="font-size:80px;">17</span> times.</div>
@@ -260,14 +294,14 @@ SLIDES.append(page(ORANGE, BLACK, f"""
 
 # Stage Status (spin on "Sound Status")
 SLIDES.append(page(PINK, BLACK, f"""
-{svg(600, 120, 420, 420, HEART.format(c=BLACK), -8, "0 0 100 100")}
-{svg(820, 470, 200, 200, HEART.format(c=LIME), 12, "0 0 100 100")}
-{svg(800, 720, 170, 170, HEART.format(c=WHITE), -18, "0 0 100 100")}
+{svg(720, 170, 290, 290, HEART.format(c=BLACK), -8, "0 0 100 100")}
+{svg(820, 1000, 200, 200, HEART.format(c=LIME), 12, "0 0 100 100")}
+{svg(690, 1110, 130, 130, HEART.format(c=WHITE), -18, "0 0 100 100")}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Your stage status</div>
-<div class="z big" style="left:56px;top:470px;font-size:190px;">Love<br>Triangle</div>
-<div class="z h" style="left:64px;top:860px;width:950px;font-size:42px;line-height:1.3;">
-Flanagan's <b>17</b><br>The Buddha Room <b>15</b><br>Comedy Club 13 <b>15</b><br>Three rooms, two shows apart.<br>You couldn't choose.</div>
-""", 0, src="Your top three rooms by 2026 shows.", logo="black"))
+<div class="z big" style="left:56px;top:290px;font-size:158px;">Long-<br>Distance<br>Relation&shy;ship</div>
+<div class="z h" style="left:64px;top:900px;width:950px;font-size:44px;line-height:1.3;">
+New York 56. Switzerland 43. Malta 2.<br>You made it work across 3 countries.</div>
+""", 0, src="Shows by country, 2026 shows log.", logo="black"))
 
 # Comedy Twin (spin on "Audio Twin")
 SLIDES.append(page(LILAC, BLACK, f"""
