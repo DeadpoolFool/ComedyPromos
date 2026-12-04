@@ -84,13 +84,13 @@ body {{ color:{acc}; }}</style></head><body>
 # ---- fields (all CSS/SVG, blurred like the real glow art) ----
 def ripple(c1, c2, cy="115%", top=0, h=1350, blur=26, fade="to top"):
     """Concentric glowing bands, as on the Listening Age cards."""
-    return f"""<div class="field" style="left:-60px;right:-60px;top:{top}px;height:{h}px;
+    return f"""<div class="field rip" style="left:-60px;right:-60px;top:{top}px;height:{h}px;
 background:repeating-radial-gradient(ellipse 70% 52% at 50% {cy}, {INK} 0, {VIOLET} 55px, {c1} 95px, {c2} 120px, {VIOLET} 150px, {INK} 205px);
 filter:blur({blur}px) saturate(1.2);-webkit-mask:linear-gradient({fade}, #000 35%, transparent 92%);"></div>"""
 
 
 def glow(x, y, size, color, blur=90, op=.85):
-    return (f'<div class="field" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;'
+    return (f'<div class="field glw" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;'
             f'background:{color};filter:blur({blur}px);opacity:{op};"></div>')
 
 
@@ -99,7 +99,7 @@ def swirl(top, h, seed=3, cols=(ORANGE, TEAL, VIOLET, LIME, MAGENTA, CORAL, PERI
     stops = "".join(f'<stop offset="{i/(len(cols)*2-1):.3f}" stop-color="{cols[i % len(cols)]}"/>'
                     for i in range(len(cols) * 2))
     mask = "-webkit-mask:linear-gradient(to bottom, #000 70%, transparent 100%);" if fade else ""
-    return f"""<svg class="field" style="left:0;top:{top}px;{mask}" width="1080" height="{h}" viewBox="0 0 1080 {h}">
+    return f"""<svg class="field swl" style="left:0;top:{top}px;{mask}" width="1080" height="{h}" viewBox="0 0 1080 {h}">
 <defs><linearGradient id="sg{seed}" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect" gradientTransform="scale(.35)">{stops}</linearGradient>
 <filter id="sw{seed}" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".0035" numOctaves="2" seed="{seed}"/>
 <feDisplacementMap in="SourceGraphic" scale="{scale}" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter></defs>
@@ -109,7 +109,7 @@ def swirl(top, h, seed=3, cols=(ORANGE, TEAL, VIOLET, LIME, MAGENTA, CORAL, PERI
 def heart(x, y, size, rot=0, seed=1):
     """Glossy iridescent heart (stand-in for the 3D chrome objects)."""
     d = "M50 90 L11 51 A22 22 0 0 1 50 16 A22 22 0 0 1 89 51 Z"
-    return f"""<svg class="field" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:3;filter:drop-shadow(0 0 40px {MAGENTA}88);"
+    return f"""<svg class="field obj" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:3;filter:drop-shadow(0 0 40px {MAGENTA}88);"
 width="{size}" height="{size}" viewBox="0 0 100 100"><defs>
 <linearGradient id="h{seed}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CORAL}"/><stop offset=".35" stop-color="{MAGENTA}"/>
 <stop offset=".55" stop-color="#2B1C3A"/><stop offset=".75" stop-color="{TEAL}"/><stop offset="1" stop-color="{LIME}"/></linearGradient>
@@ -120,7 +120,7 @@ width="{size}" height="{size}" viewBox="0 0 100 100"><defs>
 def globe(x, y, size, seed=7):
     """Iridescent planet, as on the Audio Twin cards."""
     r = size / 2
-    return f"""<div class="field" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;overflow:hidden;
+    return f"""<div class="field obj" style="left:{x}px;top:{y}px;width:{size}px;height:{size}px;border-radius:50%;overflow:hidden;
 box-shadow:0 0 120px {LIME}55, inset -60px -40px 120px #000c;z-index:2;">
 {swirl(0, size, seed, (TEAL, "#1B2B5A", LIME, PERI, "#0E3B3A", MAGENTA), 260, False).replace('width="1080"', f'width="{size}"').replace('viewBox="0 0 1080', f'viewBox="0 0 {size}')}
 </div>"""
