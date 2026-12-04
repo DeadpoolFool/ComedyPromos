@@ -71,11 +71,12 @@ baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="sa
 
 
 def page(acc, body, src=""):
+    # src is kept for reference only (see stats.md); it is never printed on the post.
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 body {{ color:{acc}; }}</style></head><body>
 {body}
 <div class="top"><span>2026 Comedy Wrapped</span><span class="mark" style="background:{acc}"><img src="logo_ink.png"></span></div>
-{f'<div class="src">{src}</div>' if src else ''}
+
 <div class="foot"><span>@artemisfunny</span><span>__N__/__T__</span></div>
 {GRAIN}
 </body></html>"""
@@ -258,7 +259,7 @@ S.append(page(CORAL, f"""
   <div style="position:absolute;z-index:2;inset:0;background:linear-gradient(to bottom, transparent 30%, {INK}dd 62%);"></div>
   <div style="position:absolute;z-index:3;left:56px;right:40px;top:390px;color:#fff;">
     <div class="lab" style="font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:{CORAL};">A memoir</div>
-    <div class="big" style="font-size:66px;margin-top:14px;">Both of the Bad Guys</div>
+    <div class="big" style="font-size:66px;margin-top:14px;">All of the Bad Guys</div>
     <div class="lab" style="font-size:24px;margin-top:22px;line-height:1.3;">One Russian-Jewish-American's year on stage</div>
   </div>
   <div class="val" style="position:absolute;z-index:3;bottom:40px;left:56px;font-size:26px;color:{CORAL};">Artem Mashkov</div>

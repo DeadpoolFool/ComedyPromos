@@ -26,7 +26,7 @@ No negative stats on the slides (Artem, 2026-12-03). Only 2026 numbers.
 | 5 Comedy place | An Irish pub in Switzerland: Flanagan's, 17 shows | Workbook, most-played room |
 | 11 Stage status | Long-Distance Relationship: New York 56, Switzerland 43, Malta 2 | 2026 shows log by country; Artem picked this status on 2026-12-04 |
 | 12 Comedy twin | Sam Morril | "Craft twin" in Artem's project instructions |
-| 13 Year as a book | "Both of the Bad Guys", titled after the #1 joke | Tape Rankings |
+| 13 Year as a book | "All of the Bad Guys": Artem's title (Russian, Jewish, American), riff on the #1 joke | Artem, 2026-12-04 |
 | 14 Stage age | 1 (16 months since 2025-07-28) | Project instructions: doing stand-up since 07/28/2025 |
 
 ## Look (2026-12-04, v2)
