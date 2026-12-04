@@ -116,7 +116,7 @@ def main(only=None):
         f.unlink()
     if only is None:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(FR / "f%05d.jpg"),
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-preset", "slow",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "slow",
                         "-movflags", "+faststart", str(build.OUT / "wrapped_2026_story.mp4")], check=True)
 
 
