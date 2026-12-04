@@ -55,23 +55,23 @@ const objRects = [...document.querySelectorAll('.fgL .obj rect, .fgL .l svg rect
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
 window.setT = (t, dur) => {
   items.forEach((e, i) => {
-    const d = 0.25 + i * 0.2, p = ease((t - d) / 0.55);
-    const out = ease((t - (dur - 0.25)) / 0.25);
+    const d = 0.35 + i * 0.32, p = ease((t - d) / 0.8);
+    const out = ease((t - (dur - 0.35)) / 0.35);
     const big = e.classList.contains('big') || e.classList.contains('obj');
     e.style.opacity = p * (1 - out);
     const bob = e.classList.contains('obj') ? ` translateY(${Math.sin(t * 2.2 + i) * 10}px)` : '';
     e.style.transform = `${baseT.get(e)} translateY(${(1 - p) * 60}px) scale(${big ? 1 + (1 - p) * 0.12 : 1})${bob}`;
   });
-  counters.forEach(c => { const i = items.indexOf(c.e), d = 0.25 + i * 0.2; const p = ease((t - d) / 1.1);
+  counters.forEach(c => { const i = items.indexOf(c.e), d = 0.35 + i * 0.32; const p = ease((t - d) / 1.5);
     c.e.textContent = (c.num * p).toFixed(c.dec) + c.rest; });
   fields.forEach((f, i) => {
     let tr = baseT.get(f);
-    if (f.classList.contains('rip')) tr += ` scale(${1 + 0.05 * Math.sin(t * 2.4 + i)})`;
+    if (f.classList.contains('rip')) tr += ` scale(${1 + 0.05 * Math.sin(t * 1.6 + i)})`;
     else if (f.classList.contains('glw')) tr += ` translate(${Math.sin(t * 0.9 + i) * 40}px, ${Math.cos(t * 0.7 + i) * 30}px)`;
     else if (f.classList.contains('swl')) tr += ` scale(${1.02 + 0.02 * Math.sin(t)})`;
     f.style.transform = tr;
   });
-  disp.forEach(({d, s}, i) => d.setAttribute('scale', (s * (1 + 0.35 * Math.sin(t * 1.3 + i))).toFixed(1)));
+  disp.forEach(({d, s}, i) => d.setAttribute('scale', (s * (1 + 0.35 * Math.sin(t * 0.9 + i))).toFixed(1)));
   objRects.forEach(r => r.setAttribute('x', (-200 - t * 25).toFixed(1)));
 };
 </script>"""
@@ -88,8 +88,15 @@ def to_story(html):
 
 
 def duration(html):
+    """Per card: time for everything to animate in, then enough to read it.
+
+    Reading time counts the words a viewer reads (headline, value, lists),
+    not the small source line, at ~4.5 words a second (numbers read fast), plus a beat."""
     n = html.count('class="c') + html.count('class="l')
-    return min(5.5, 3.0 + 0.25 * max(0, n - 3))
+    body = re.sub(r'<div class="src">.*?</div>|<div class="top">.*?</div>|<div class="foot">.*?</div>', "", html, flags=re.S)
+    body = re.sub(r"<style>.*?</style>|<svg.*?</svg>|<script>.*?</script>", "", body, flags=re.S)
+    words = len(re.sub(r"<[^>]+>", " ", body.split("<body>", 1)[-1]).split())
+    return round(min(8.0, max(3.5, 0.8 + words / 4.5 + 1.2)), 2)
 
 
 def main(only=None):
