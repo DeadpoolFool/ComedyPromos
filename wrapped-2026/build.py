@@ -142,11 +142,11 @@ SLIDES.append(page(GREEN, BLACK, f"""
 SLIDES.append(page(BLACK, WHITE, f"""
 {rings(520, 520, 760, PINK, 7, 22)}
 <div class="z h" style="left:64px;top:190px;font-size:54px;">This year you did</div>
-<div class="z big" style="left:44px;top:270px;font-size:540px;color:{GREEN};">102</div>
+<div class="z big" style="left:44px;top:270px;font-size:540px;color:{GREEN};">101</div>
 <div class="z big" style="left:64px;top:760px;font-size:130px;">shows</div>
 <div class="z h" style="left:64px;top:920px;font-size:44px;line-height:1.3;">
 <span class="big" style="font-size:66px;color:{GREEN};">56</span> in the US<br>
-<span class="big" style="font-size:66px;color:{PINK};">44</span> in Switzerland<br>
+<span class="big" style="font-size:66px;color:{PINK};">43</span> in Switzerland<br>
 <span class="big" style="font-size:66px;color:{LILAC};">2</span> in Malta</div>
 """, 2, src="Jan 1 to Dec 3, 2026. Confirmed shows only."))
 
@@ -159,19 +159,19 @@ SLIDES.append(page(PINK, BLACK, f"""
 <div class="z big" style="left:64px;top:900px;font-size:100px;">10.5 hours</div>
 <div class="z h" style="left:64px;top:1020px;width:950px;font-size:40px;line-height:1.2;">
 Longest set: 23.2 min,<br>hosting an open mic in Geneva.</div>
-""", 3, src="Measured off tape on 90 of 102 shows in 2026. The other 12 aren't counted, so the real total is higher.", logo="black"))
+""", 3, src="Measured off tape on 90 of 101 shows in 2026. The other 11 aren't counted, so the real total is higher.", logo="black"))
 
 # 4. Rooms
 SLIDES.append(page(BLUE, WHITE, f"""
 {burst(640, 120, 420, LIME, 14, 8)}
 {squiggle(-40, 560, 700, GREEN, 22, 26, 6)}
 <div class="z h" style="left:64px;top:170px;font-size:54px;">Rooms played</div>
-<div class="z big" style="left:44px;top:240px;font-size:340px;">22+</div>
+<div class="z big" style="left:44px;top:240px;font-size:340px;">22</div>
 <div class="z big" style="left:735px;top:265px;font-size:56px;color:{BLACK};text-align:center;width:220px;line-height:1;">top<br>rooms<br>&darr;</div>
 <div class="z" style="left:64px;top:690px;">
 {pillbars([("Flanagan's", 17), ("The Buddha Room", 15), ("Comedy Club 13", 15), ("The Stand", 14), ("NY Comedy Club", 9)], 17, 560, [GREEN, PINK, LIME, LILAC, ORANGE], WHITE)}
 </div>
-""", 4, src="Shows per room, 2026. 22 rooms in the log, plus your second Malta show."))
+""", 4, src="Shows per room, 2026."))
 
 # 5. Joke bank
 SLIDES.append(page(LIME, BLACK, f"""

@@ -4,8 +4,8 @@ Pulled 2026-12-03 (NY time). Nothing is invented; estimates and gaps are marked.
 
 | Slide | Number | Source | Notes |
 |---|---|---|---|
-| 2 | 102 shows (101 logged + 2nd Malta show per Artem) | Workbook > Shows, dated 1/1-12/3/2026 | Excludes 11/8 (canceled) and 3 bookings still marked unverified/planned in the log: 11/13 MC Jin house show, 11/28 Stand, 11/29 NYCC. If they happened, it's 104. 12/9 Comedy Line not counted. |
-| 2 | 56 US / 44 Switzerland / 2 Malta | Venue column | ESTIMATE on 8 shows: Diff Sociobar (Odd Wednesday, 7) and House of Flavors (1) placed in Switzerland by date, the log has no city for them. |
+| 2 | 101 shows | Workbook > Shows, dated 1/1-12/3/2026 | Excludes 11/8 (canceled) and 3 bookings still marked unverified/planned in the log: 11/13 MC Jin house show, 11/28 Stand, 11/29 NYCC. If they happened, it's 104. 12/9 Comedy Line not counted. |
+| 2 | 56 US / 43 Switzerland / 2 Malta | Venue column | ESTIMATE on 7 shows: Diff Sociobar (Odd Wednesday) placed in Switzerland by date. House of Flavors (Cabaret of Curiosities, 9/7) is Malta per Artem, venue cell updated 2026-12-03. |
 | 3 | 630+ minutes (629.5), 10.5 h | Length column, rows without the "measured stage minutes unverified" audit flag | 90 of 101 shows measured. 11 have no measured length, so this is a floor. |
 | 3 | Longest set 23.2 min | 10/11 GoSocial Open Mic (hosted), Flanagan's | Hosting time, across 5 partial tapes. |
 | 4 | 22 rooms; Flanagan's 17, Buddha Room 15, Comedy Club 13 15, The Stand 14, NYCC 9 | Venue column, normalized | Flanagan's counts Expat Comedy Night + GoSocial. |
@@ -17,5 +17,5 @@ Pulled 2026-12-03 (NY time). Nothing is invented; estimates and gaps are marked.
 | 9 | Top-rated show 9.1/10, Management Showcase, The Stand, Jan 24 | Workbook Shows, Show rating | |
 | 10 | Laughing Buddha Festival Finalist 2026 | brand/bio.md credits | Quarter-final loss + wild card is on the Shows tab (10/23, 10/25). |
 
-Malta: Workbook, Notion Shows and both calendars (Sep 1-9 trip) only show the 9/2 97Note open mic. The second Malta show is on Artem's word (variety show), 2026-12-03; not in any log yet.
+Malta: 9/2 Wednesday Mic at 97Note + 9/7 Cabaret of Curiosities at House of Flavors (Artem, 2026-12-03).
 No negative stats on the slides (Artem, 2026-12-03). Only 2026 numbers.
