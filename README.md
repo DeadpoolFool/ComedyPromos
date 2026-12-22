@@ -61,5 +61,6 @@ A missing font falls back silently, so check `fc-list | grep -Ei "anton|space mo
 |---|---|
 | `meme-dub/` | Meme clip + Artem's voice note → his face on the subject, synced lips, his line as the caption. See its README. |
 | `katie-petition/` | "Reinstate Katie Zacharia" change.org petition, IG story | Oct 21, 2026 |
+| `nyc-november-2026/` | NYC November run: carousel + story listing all shows | Nov 5 to 29, 2026 |
 
 Earlier promos (June to September 2026) were made in claude.ai chats and never saved to a repo. They include the LBC Industry Showcase poster (`brand/example_flyer_june_showcase.png`), the "It's Too Fucking Hot Tour" July poster, the "Final NYC shows before Deportation to Swissy Lands" flyer, the Rooftop 105 Geneva poster and story, the X header, and the KGB business cards.
