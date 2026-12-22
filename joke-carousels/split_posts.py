@@ -40,15 +40,19 @@ def panel(path):
     """Photo scaled to the panel height, trimmed evenly at the sides only."""
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
     im = im.resize((round(im.width * PANEL_H / im.height), PANEL_H), Image.LANCZOS)
-    if im.width < W:
-        raise SystemExit(f"{path} is too narrow for a full-width panel; use a horizontal shot")
+    if im.width < W:  # a pixel or two short from rounding: scale to width, trim the bottom
+        im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+        im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+        if im.height < PANEL_H:
+            raise SystemExit(f"{path} is too narrow for a full-width panel; use a horizontal shot")
+        return im.crop((0, 0, W, PANEL_H))
     left = (im.width - W) // 2
     return im.crop((left, 0, left + W, PANEL_H))
 
 
 def wrap(draw, text, fnt, max_w):
     lines, cur = [], ""
-    for word in text.split():
+    for word in text.split(" "):
         test = f"{cur} {word}".strip()
         if draw.textlength(test, font=fnt) <= max_w:
             cur = test
@@ -63,7 +67,8 @@ def caption(img, text, size, bottom):
     """White text, dark outline, soft shadow, centred; last line ends at `bottom`."""
     d = ImageDraw.Draw(img)
     fnt = ImageFont.truetype(FONT, size)
-    lines = wrap(d, text, fnt, W - 140)
+    # A '\n' in the text forces a line break (keeps short words off a line of their own).
+    lines = [l for part in text.split("\n") for l in wrap(d, part, fnt, W - 140)]
     lh = round(size * 1.22)
     top = bottom - lh * len(lines)
     shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
