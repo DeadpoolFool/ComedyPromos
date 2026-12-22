@@ -55,16 +55,16 @@ A missing font falls back silently, so check `fc-list | grep -Ei "anton|space mo
 | `lbc-fall-fest/` | Laughing Buddha Comedy Festival (LBC Fall Fest) prelim, The Buddha Room | Sat Oct 17, 2026 |
 | `joke-carousels/` | Joke photo carousels (two-photo format), one spec per joke | Oct 2026 |
 | `lbc-carousels/` | Photo carousels from the LBC Fall Fest prelim (Miguel's photos) | Oct 2026 |
+| `katie-petition/` | "Reinstate Katie Zacharia" change.org petition, IG story | Oct 21, 2026 |
+| `nyc-november-2026/` | NYC November run: carousel + story listing all shows | Nov 5 to 29, 2026 |
+| `nov-7-double/` | The Stand (LBC No Pressure Saturday) + The LMAO Show at The Local Hostel, story | Sat Nov 7, 2026 |
+| `nov-13-buddha/` | Laughing Buddha bonus show (MC Jin headlining), The Buddha Room | Fri Nov 13, 2026 |
+| `dec-2-buddha/` | Laughing Buddha, Dominic Leonelli headlining, The Buddha Room (IG story, last NYC show till March) | Wed Dec 2, 2026 |
 
 ## Tools
 
 | Folder | What it makes |
 |---|---|
 | `meme-dub/` | Meme clip + Artem's voice note → his face on the subject, synced lips, his line as the caption. See its README. |
-| `katie-petition/` | "Reinstate Katie Zacharia" change.org petition, IG story | Oct 21, 2026 |
-| `nyc-november-2026/` | NYC November run: carousel + story listing all shows | Nov 5 to 29, 2026 |
-| `nov-7-double/` | The Stand (LBC No Pressure Saturday) + The LMAO Show at The Local Hostel, story | Sat Nov 7, 2026 |
-| `nov-13-buddha/` | Laughing Buddha bonus show (MC Jin headlining), The Buddha Room | Fri Nov 13, 2026 |
-| `dec-2-buddha/` | Laughing Buddha, Dominic Leonelli headlining, The Buddha Room (IG story, last NYC show till March) | Wed Dec 2, 2026 |
 
 Earlier promos (June to September 2026) were made in claude.ai chats and never saved to a repo. They include the LBC Industry Showcase poster (`brand/example_flyer_june_showcase.png`), the "It's Too Fucking Hot Tour" July poster, the "Final NYC shows before Deportation to Swissy Lands" flyer, the Rooftop 105 Geneva poster and story, the X header, and the KGB business cards.
