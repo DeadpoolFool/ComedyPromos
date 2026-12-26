@@ -1,0 +1,23 @@
+{
+ "photos": "/mnt/project-files/photos/stills-bank/comedy13-2026-09-29",
+ "out": "/mnt/project-files/promo/joke-carousels",
+ "handle": "@artemisfunny",
+ "carousels": {
+  "eat_the_rich": [
+   [
+    "neutral/c13_152.jpg",
+    "Eat the rich? You really\nwant to eat Bryan Johnson?",
+    "smile/c13_202.jpg",
+    "That guy's full of\nbaby blood and peptides.",
+    {"top": "/mnt/project-files/clips/eat-the-rich/ref-1-bryan-johnson.jpg"}
+   ],
+   [
+    "neutral/c13_174.jpg",
+    "And nobody's\neating Elon Musk.",
+    "smile/c13_344.jpg",
+    "You'll get Asperger's from someone\nshaped like an ass burger.",
+    {"bottom": "/mnt/project-files/clips/eat-the-rich/ref-2-elon-musk.jpg"}
+   ]
+  ]
+ }
+}
