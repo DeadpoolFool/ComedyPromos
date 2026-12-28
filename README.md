@@ -21,6 +21,7 @@ Show and tour promo for @ARTEMISFUNNY: flyers, stories, reels, captions. One fol
 - Photos: real stage shots at real venues with the sign visible. Don't crop his body or the sign, and don't label the photos.
 - CTA: "DM for tickets" or "Tickets: link in bio".
 - Copy is written for fans who already know him, in his voice. Keep it pure comedy, with nothing about Arodus or finance, and don't over-explain the format or talk about the promo itself.
+- Check every caption, bio and flyer line for AI-sounding writing before it ships. Say the plain fact in a whole sentence. Cut quotable last lines, "not X but Y", mirrored halves, stacked fragments, three-item lists added for rhythm, and teasing openers like "there's one thing". Artem's own joke wording is exempt.
 - Never invent show details (price, address, lineup, times). Get them from the confirmation email, the ticket page or the Comedy Workbook.
 
 ## Formats
