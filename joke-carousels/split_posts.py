@@ -82,15 +82,28 @@ def caption(img, text, size, bottom):
                stroke_width=max(2, size // 18), stroke_fill=(20, 20, 20))
 
 
+def inset(img, path, panel_top, height=400, margin=30):
+    """Reference photo with a white border at the top right of a panel, whole and unedited."""
+    ref = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    ref = ref.resize((round(ref.width * height / ref.height), height), Image.LANCZOS)
+    ref = ImageOps.expand(ref, 6, "white")
+    img.paste(ref, (W - margin - ref.width, panel_top + margin))
+
+
 def text_size(text):
     # Short punches go big like Jenny's "...34"; long setups drop so they stay at 2-3 lines.
     return 64 if len(text) <= 30 else 50 if len(text) <= 70 else 44
 
 
-def build(photos, handle, top, setup, bottom, punch):
+def build(photos, handle, top, setup, bottom, punch, insets=None):
+    insets = insets or {}
     img = Image.new("RGB", (W, H), "white")
     img.paste(panel(os.path.join(photos, top)), (0, 0))
     img.paste(panel(os.path.join(photos, bottom)), (0, PANEL_H + GAP))
+    if insets.get("top"):
+        inset(img, insets["top"], 0)
+    if insets.get("bottom"):
+        inset(img, insets["bottom"], PANEL_H + GAP)
     caption(img, setup, text_size(setup), PANEL_H - 44)
     caption(img, punch, text_size(punch), H - 70)
     ImageDraw.Draw(img).text((W - 36, H - 26), handle, font=ImageFont.truetype(FONT, 30), fill="white",
@@ -105,10 +118,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     extra = spec.get("algospeak", {})
     for name, slides in spec["carousels"].items():
-        for i, (top, setup, bottom, punch) in enumerate(slides, 1):
+        # A fifth item, {"top": path, "bottom": path}, adds a reference photo to either panel.
+        for i, (top, setup, bottom, punch, *rest) in enumerate(slides, 1):
             if spec.get("censor", True):
                 setup, punch = algospeak(setup, extra), algospeak(punch, extra)
-            img = build(spec["photos"], spec.get("handle", "@artemisfunny"), top, setup, bottom, punch)
+            img = build(spec["photos"], spec.get("handle", "@artemisfunny"), top, setup, bottom, punch,
+                        rest[0] if rest else None)
             img.save(os.path.join(out, f"split_{name}_{i}.jpg"), quality=92)
 
 
