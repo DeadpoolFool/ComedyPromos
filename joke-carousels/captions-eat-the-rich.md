@@ -6,7 +6,7 @@ Wording is Artem's, throw-up line cut 2026-12-26. Untested on stage, so the post
 
 Background: Comedy 13, 09/29/26 (tape frames, FSRCNN upscale, no color grading). Neutral c13_152 and c13_174, smile c13_202 and c13_344. Used earlier from this tape: c13_22, c13_140 (Geneva Cocaine), c13_482, c13_270 (Legal Polygamy).
 
-Caption: Artem picked "eat the rich" on 2026-12-27. Earliest slot is Thu Dec 31, 9 PM Geneva (3 PM New York); he posts it himself.
+Caption: Artem picked "eat the rich" on 2026-12-27. Scheduled on Instagram for Thu Dec 31, 9 PM Geneva (3 PM New York).
 
 ```
 eat the rich
@@ -14,7 +14,7 @@ eat the rich
 #standupcomedy #darkhumor #nyccomedy #comedian #eattherich
 ```
 
-Location: Comedy 13 (the venue in the photos).
+Location: Comedy Club 13, Lausanne (the venue in the photos).
 
 Alt text:
 1. Comedian Artem Mashkov on stage at Comedy 13, with a photo of Bryan Johnson at his fridge. Text: "Eat the rich? You really want to eat Bryan Johnson? That guy's full of baby blood and peptides."
