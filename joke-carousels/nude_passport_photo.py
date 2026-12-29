@@ -9,15 +9,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from split_posts import FONT, GAP, H, PANEL_H, W, caption
 
-PHOTOS = "/mnt/project-files/photos/lbc-prelim-2026-10-17/all"
+PHOTOS = "/mnt/project-files/photos/stills-bank/comedy13-2026-12-08"
 HANDLE = "@artemisfunny"
 SETUP = "You can submit digital passport photos now, so my friend accidentally sent them a nood."  # algospeak for Instagram only
 TURN = "Can you imagine if that slips through? Next time she's trying to fly:"
 PUNCH = "\u201cMiss, please take off your top. We need to confirm your identitty.\u201d"  # spelling is Artem's
 
 # Crops in photo pixels (left, top, right, bottom). The halves share one crop, so only his face changes.
-HALF = (560, 0, 560 + 3200, round(3200 * PANEL_H / W))
-FULL = (330, 430, 330 + 1860, 430 + 2325)
+HALF = (270, 800, 270 + 620, 800 + round(620 * PANEL_H / W))
+FULL = (300, 770, 300 + 560, 770 + 700)
 
 
 def crop(photos, name, box, size):
@@ -36,14 +36,14 @@ def main():
     os.makedirs(out, exist_ok=True)
 
     one = Image.new("RGB", (W, H), "white")
-    one.paste(crop(photos, "88.jpg", HALF, (W, PANEL_H)), (0, 0))
-    one.paste(crop(photos, "89.jpg", HALF, (W, PANEL_H)), (0, PANEL_H + GAP))
+    one.paste(crop(photos, "neutral/c13_1208_214.17.png", HALF, (W, PANEL_H)), (0, 0))
+    one.paste(crop(photos, "neutral/c13_1208_230.00.png", HALF, (W, PANEL_H)), (0, PANEL_H + GAP))
     caption(one, SETUP, 44, PANEL_H - 36)
     caption(one, TURN, 48, H - 76)
     handle(one)
     one.save(os.path.join(out, "split_nude_passport_photo_1.jpg"), quality=92)
 
-    two = crop(photos, "87.jpg", FULL, (W, H))
+    two = crop(photos, "smile/c13_1208_680.67.png", FULL, (W, H))
     caption(two, PUNCH, 60, H - 90)
     handle(two)
     two.save(os.path.join(out, "split_nude_passport_photo_2.jpg"), quality=92)
