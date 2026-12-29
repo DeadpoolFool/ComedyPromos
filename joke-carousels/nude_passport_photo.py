@@ -11,7 +11,7 @@ from split_posts import FONT, GAP, H, PANEL_H, W, caption
 
 PHOTOS = "/mnt/project-files/photos/lbc-prelim-2026-10-17/all"
 HANDLE = "@artemisfunny"
-SETUP = "You can submit digital passport photos now, so my friend accidentally sent them a nude."
+SETUP = "You can submit digital passport photos now, so my friend accidentally sent them a nood."  # algospeak for Instagram only
 TURN = "Can you imagine if that slips through? Next time she's trying to fly:"
 PUNCH = "\u201cMiss, please take off your top. We need to confirm your identitty.\u201d"  # spelling is Artem's
 
