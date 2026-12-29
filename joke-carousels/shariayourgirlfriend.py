@@ -1,4 +1,4 @@
-"""Shariayourgirlfriend carousel: slide 1 is the usual two-photo slide, slide 2 is the punch on one full photo.
+"""Shariagirlfriend carousel: slide 1 is the usual two-photo slide, slide 2 is the punch on one full photo.
 
 Usage: python3 shariayourgirlfriend.py [photos_dir] [out_dir]
 """
@@ -13,7 +13,7 @@ BANK = "/mnt/project-files/photos/stills-bank/guyznite-2026-01-15"
 HANDLE = "@artemisfunny"
 SETUP = "Mamdani has a new rent control program in Brooklyn."
 TURN = "To qualify, you have to be polyamorous."
-PUNCH = "Shariayourgirlfriend\nlaw."  # the pun stays one word (Artem, 2026-12-28)
+PUNCH = "Shariagirlfriend\nlaw."  # the pun stays one word (shortened by Artem, 2026-12-29)
 
 HALF_WIDTH = 2000
 # Crops in still pixels. Slide 1's x offsets put the neon sign in the same spot on both halves.
