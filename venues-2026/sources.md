@@ -1,6 +1,6 @@
 # 2026 venues carousel: where each room and photo comes from
 
-Checked 2026-12-31 against the Workbook (Shows and Open Mics tabs), the Notion Shows DB, Artem's calendars and the tapes. 34 rooms, counting open mics.
+Checked 2026-12-31 against the Workbook (Shows and Open Mics tabs), the Notion Shows DB, Artem's calendars and the tapes. 35 rooms, counting open mics.
 
 Photos are cropped and resized only. Colors are untouched.
 
@@ -21,6 +21,7 @@ Photos are cropped and resized only. Colors are untouched.
 | Alligator Lounge | "Metropolitan" tape 4/1, 184.5 s |
 | Greenpoint Comedy Club | iCloud IMG_0652.mov, 11/18, 12 s |
 | Easy Lover | tape 3/15, 138.5 s |
+| The Tiny Cupboard | iCloud IMG_0474.mov, 4/4 just after midnight, 23.5 s |
 | Dacia Gallery | LaughPack tape 3/20, 442.2 s |
 | Salzy | tape 4/6, 56.1 s |
 | Zofia's Hideout | "UES Lounge" tape 1/12, 72.2 s |
@@ -38,5 +39,6 @@ Photos are cropped and resized only. Colors are untouched.
 ## Notes
 - LaughPack 3/20 was at Dacia Gallery. Artem confirmed.
 - The "Metropolitan" tapes (3/4 and 4/1) were shot at Alligator Lounge, 600 Metropolitan Ave: the 3/4 iCloud clip has that location, his calendar has Wizman Comedy there at that hour, and a Wizman shirt hangs on the stage. The Workbook lists them as Metropolitan, 559 Lorimer St.
-- Artem confirmed Secret Pour (3/4), Pete's Candy Store (3/7) and Sleepwalk (10/15). The tapes aren't in the laptop's iCloud folder, so they are on the list by name only.
+- Artem confirmed Secret Pour (3/4), Pete's Candy Store (3/7) and Sleepwalk (10/15). No tape turned up in the laptop's iCloud folder, or on icloud.com in the Standup album or by place and microphone search, so they are on the list by name only.
 - The Wrapped carousel says 22 rooms because it counted booked shows only.
+- The 7/8 clip at Theaterlab is from a workshop, so it isn't counted.

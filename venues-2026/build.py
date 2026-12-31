@@ -14,7 +14,7 @@ ROOMS = {
     "rodneys": ("Rodney's", "New York", .32, .33, .6),
     "stmarks": ("St. Marks Comedy Club", "New York", .5, .47, 1),
     "buddha": ("The Buddha Room", "New York", .5, .36, 1),
-    "silvana": ("Silvana", "New York", .5, .5, 1),
+    "silvana": ("Silvana", "New York", .5, .31, 1),
     "ottos": ("Otto's Shrunken Head", "New York", .42, .52, .85),
     "whiskey": ("The Whiskey Cellar", "New York", .36, .57, .72),
     "uprose": ("Uprose", "New York", .5, .38, 1),
@@ -24,6 +24,7 @@ ROOMS = {
     "flop": ("Flop House", "New York", .5, .3, 1),
     "alligator": ("Alligator Lounge", "New York", .5, .45, 1),
     "easy": ("Easy Lover", "New York", .5, .48, 1),
+    "tiny": ("The Tiny Cupboard", "New York", .56, .42, .8),
     "dacia": ("Dacia Gallery", "New York", .5, .73, 1),
     "salzy": ("Salzy", "New York", .5, .53, 1),
     "zofia": ("Zofia's Hideout", "New York", .67, .5, .65),
@@ -43,7 +44,7 @@ ROOMS = {
 # Played in 2026 but no photo yet: these appear on the list slide only.
 NAME_ONLY = {"secretpour": "Secret Pour", "petes": "Pete's Candy Store", "sleepwalk": "Sleepwalk"}
 SLIDES = [
-    ["stand"], ["broadway"], ["nycc", "rodneys"], ["stmarks"], ["buddha"], ["silvana"], ["ottos", "greenpoint"],
+    ["stand"], ["broadway"], ["nycc", "rodneys"], ["stmarks"], ["buddha"], ["silvana", "tiny"], ["ottos", "greenpoint"],
     ["whiskey", "uprose"], ["skywise", "local"], ["eastville", "flop"], ["alligator", "easy"],
     ["dacia", "salzy"], ["zofia", "edison", "gutter", "marketbar"],
     ["comedy13"], ["flanagans", "catrin"], ["diff", "rooftop"], ["porche"], ["note97", "flavors"],
@@ -172,10 +173,10 @@ def poster():
             draw.text((x, y + 130 + n * 54), name, font=barlow(46), fill=CREAM, anchor="ls")
     if i % cols:
         mark_x = pw - tw if (cols - i % cols) > 1 or not NAME_ONLY else x
-        logo(page, 220, (mark_x + 90, y + 70))
+        logo(page, 210, (mark_x + 210, y + 90))
         total = len(ROOMS) + len(NAME_ONLY)
-        draw.text((x + 480, y + 160), f"{total} ROOMS", font=anton(110), fill=CREAM, anchor="ls")
-        draw.text((x + 480, y + 280), "3 COUNTRIES", font=anton(110), fill=RED, anchor="ls")
+        draw.text((x + 480, y + 160), f"{total} ROOMS", font=anton(104), fill=CREAM, anchor="ls")
+        draw.text((x + 480, y + 280), "3 COUNTRIES", font=anton(104), fill=RED, anchor="ls")
     return page
 
 
