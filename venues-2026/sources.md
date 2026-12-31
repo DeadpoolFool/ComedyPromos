@@ -1,6 +1,6 @@
 # 2026 venues carousel: where each room and photo comes from
 
-Checked 2026-12-31 against the Workbook (Shows and Open Mics tabs), the Notion Shows DB, Artem's calendars and the tapes. 30 rooms: 22 with booked shows, 8 with open mics only (EastVille, Zofia's Hideout, Metropolitan, Flop House, Easy Lover, Hotel Edison, The Gutter, Salzy).
+Checked 2026-12-31 against the Workbook (Shows and Open Mics tabs), the Notion Shows DB, Artem's calendars and the tapes. 34 rooms, counting open mics.
 
 Photos are cropped and resized only. Colors are untouched.
 
@@ -18,9 +18,10 @@ Photos are cropped and resized only. Colors are untouched.
 | The Local | Music Teacher clip, LMAO Show 11/7, 22 s |
 | EastVille | tape 1/2, 300.2 s |
 | Flop House | tape 3/7, 110.9 s |
-| Metropolitan | tape 4/1, 184.5 s |
+| Alligator Lounge | "Metropolitan" tape 4/1, 184.5 s |
+| Greenpoint Comedy Club | iCloud IMG_0652.mov, 11/18, 12 s |
 | Easy Lover | tape 3/15, 138.5 s |
-| LaughPack | tape 3/20, 442.2 s |
+| Dacia Gallery | LaughPack tape 3/20, 442.2 s |
 | Salzy | tape 4/6, 56.1 s |
 | Zofia's Hideout | "UES Lounge" tape 1/12, 72.2 s |
 | Hotel Edison | stills bank frame, 3/18 |
@@ -31,10 +32,11 @@ Photos are cropped and resized only. Colors are untouched.
 | Diff Sociobar | tape 4/30, 275 s |
 | Rooftop 105 | Rooftop Comedy 8/5 part 3, 173.7 s |
 | Le Porche | tape 9/25, 315 s |
-| 97Note | Wednesday Mic 9/2, 222.2 s |
+| 97 Notes | Wednesday Mic 9/2, 222.2 s |
 | Flavors | Cabaret of Curiosities frame f_0353, 9/7 |
 
-## Open questions
-- LaughPack 3/20: the log has no venue. His calendar has Boom Mic at Dacia Gallery (621 E 11th St) the same evening and the tape shows a white gallery room, so it may be Dacia. Not confirmed.
-- On the calendar only, with no tape or log entry, so left out: Alligator Lounge and Secret Pour (3/4), Pete's Candy Store (3/7), Sleepwalk (10/15), Greenpoint Comedy Club (11/18).
+## Notes
+- LaughPack 3/20 was at Dacia Gallery. Artem confirmed.
+- The "Metropolitan" tapes (3/4 and 4/1) were shot at Alligator Lounge, 600 Metropolitan Ave: the 3/4 iCloud clip has that location, his calendar has Wizman Comedy there at that hour, and a Wizman shirt hangs on the stage. The Workbook lists them as Metropolitan, 559 Lorimer St.
+- Artem confirmed Secret Pour (3/4), Pete's Candy Store (3/7) and Sleepwalk (10/15). The tapes aren't in the laptop's iCloud folder, so they are on the list by name only.
 - The Wrapped carousel says 22 rooms because it counted booked shows only.
